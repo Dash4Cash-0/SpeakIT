@@ -86,7 +86,11 @@ fun SpeakITApp() {
                         navController.navigate(Screen.SentenceDetails.createRoute(id))
                     }
                 }) }
-                composable(Screen.Settings.route) { Settings() }
+                composable(Screen.Settings.route) { Settings(onLogoutSuccess = {
+                    navController.navigate(Screen.Login.route){
+                        popUpTo(navController.graph.id) {inclusive = true}
+                    }
+                }) }
                 composable(route = Screen.SentenceDetails.route,
                     arguments = listOf(navArgument("sentenceId") {type = NavType.LongType})
                 ) { backStackEntry ->

@@ -44,7 +44,8 @@ import com.example.speakit.viewmodel.SettingsViewModel
 
 private enum class LanguageDialog{Source, Target}
 @Composable
-fun Settings(viewModel: SettingsViewModel = viewModel()) {
+fun Settings(viewModel: SettingsViewModel = viewModel(),
+             onLogoutSuccess: () -> Unit) {
 
     val sourceLanguage by viewModel.sourceLanguage.collectAsState()
     val targetLanguage by viewModel.targetLanguage.collectAsState()
@@ -69,7 +70,9 @@ fun Settings(viewModel: SettingsViewModel = viewModel()) {
         onSourceLanguageChange = viewModel::setSourceLanguage,
         onTargetLanguageChange = viewModel::setTargetLanguage,
         playbackSpeed = playbackSpeed,
-        onPlaybackSpeedClick = viewModel::setPlaybackSpeed
+        onPlaybackSpeedClick = viewModel::setPlaybackSpeed,
+        onLogout = viewModel::signOutUser,
+        onLogoutSuccess = onLogoutSuccess
     )
 
 }
@@ -89,7 +92,9 @@ fun SettingsContent(
     onSourceLanguageChange: (String) -> Unit,
     onTargetLanguageChange: (String) -> Unit,
     playbackSpeed: Float,
-    onPlaybackSpeedClick: (Float) -> Unit
+    onPlaybackSpeedClick: (Float) -> Unit,
+    onLogout: () -> Unit,
+    onLogoutSuccess: () -> Unit
 
 ){
     FormScreen {
@@ -204,7 +209,10 @@ fun SettingsContent(
                     containerColor = Color(0xFFC62828),
                     contentColor = Color.White
                 ),
-                onClick = {},
+                onClick = {
+                    onLogout()
+                    onLogoutSuccess()
+                },
                 shape = CircleShape
             ) {
                 Row(
@@ -295,6 +303,8 @@ fun SettingsPreview(){
                     onAutoSaveSentenceSwitch = {},
                     onSuggestFormsSwitch = {},
                     onDailyPracticeSwitch = {},
+                    onLogout = {},
+                    onLogoutSuccess = {}
 
 
                 )

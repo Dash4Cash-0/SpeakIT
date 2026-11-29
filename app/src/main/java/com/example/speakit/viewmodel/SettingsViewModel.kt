@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.speakit.db.repo.UserPreferenceRepo
+import com.example.speakit.network.logoutUser
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -68,6 +69,12 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     fun setTargetLanguage(code: String) {
         viewModelScope.launch {
             repo.setTargetLanguage(code)
+        }
+    }
+
+    fun signOutUser(){
+        viewModelScope.launch {
+            logoutUser()
         }
     }
 }

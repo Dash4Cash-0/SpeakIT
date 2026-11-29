@@ -29,3 +29,7 @@ suspend fun loginUser(userEmail: String, userPassword: String) {
         password = userPassword
     }
 }
+
+suspend fun logoutUser(){
+    supabase.auth.signOut()
+}
