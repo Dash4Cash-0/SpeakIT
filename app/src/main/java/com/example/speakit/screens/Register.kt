@@ -341,7 +341,7 @@ fun RegisterContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 10.dp),
-            enabled = accepted,
+            enabled = false,
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color.White,
                 contentColor = Color.Black
@@ -362,6 +362,9 @@ fun RegisterContent(
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.5.sp
                 )
+                Text("(Not available in beta)",
+                    fontSize = 8.sp,
+                    fontWeight = FontWeight.Bold)
             }
         }
         Row(
