@@ -221,6 +221,9 @@ fun LoginContent(
         }
         ElevatedButton(
             modifier = Modifier.fillMaxWidth(),
+            elevation = ButtonDefaults.buttonElevation(
+                defaultElevation = 6.dp
+            ),
             enabled = !isLoading && emailState.text.isNotBlank() && passwordState.text.isNotEmpty(),
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color(0xFFC62828)
@@ -252,6 +255,9 @@ fun LoginContent(
         }
         ElevatedButton(
             modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+            elevation = ButtonDefaults.buttonElevation(
+                defaultElevation = 6.dp
+            ),
             enabled = false,
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color.White,

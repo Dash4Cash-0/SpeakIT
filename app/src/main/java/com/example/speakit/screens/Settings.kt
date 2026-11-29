@@ -2,12 +2,9 @@ package com.example.speakit.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
@@ -200,6 +197,9 @@ fun SettingsContent(
             Spacer(modifier = Modifier.weight(1.004f))
             ElevatedButton(
                 modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                elevation = ButtonDefaults.buttonElevation(
+                    defaultElevation = 6.dp
+                ),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xFFC62828),
                     contentColor = Color.White

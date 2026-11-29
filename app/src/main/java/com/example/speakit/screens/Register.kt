@@ -302,6 +302,9 @@ fun RegisterContent(
         }
         ElevatedButton(
             modifier = Modifier.fillMaxWidth(),
+            elevation = ButtonDefaults.buttonElevation(
+                defaultElevation = 6.dp
+            ),
             enabled = canRegister && !isLoading && !isDone,
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color(0xFFC62828)
@@ -341,6 +344,9 @@ fun RegisterContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 10.dp),
+            elevation = ButtonDefaults.buttonElevation(
+                defaultElevation = 6.dp
+            ),
             enabled = false,
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color.White,
