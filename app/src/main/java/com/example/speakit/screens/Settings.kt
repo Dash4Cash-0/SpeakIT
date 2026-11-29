@@ -4,12 +4,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -22,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -34,6 +39,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.example.speakit.R
 import com.example.speakit.components.ChangeLanguageDialog
+import com.example.speakit.components.FormScreen
 import com.example.speakit.components.LanguageSettingRow
 import com.example.speakit.navigation.BottomNavbar
 import com.example.speakit.ui.theme.SpeakITTheme
@@ -89,91 +95,133 @@ fun SettingsContent(
     onPlaybackSpeedClick: (Float) -> Unit
 
 ){
-    Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp)
-    ) {
-        Text(text = stringResource(R.string.nav_settings),
-            modifier = Modifier.padding(6.dp),
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Bold)
-        ElevatedCard(
-            elevation = CardDefaults.cardElevation(
-                defaultElevation = 6.dp
+    FormScreen {
+            Text(
+                text = stringResource(R.string.nav_settings),
+                modifier = Modifier.padding(6.dp),
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold
             )
-        ) {
-            var openDialog by remember { mutableStateOf<LanguageDialog?>(null) }
-            LanguageSettingRow(
-                label = stringResource(R.string.settings_speaking),
-                language = sourceLanguage,
-                onChangeClick = { openDialog = LanguageDialog.Source}
-            )
-            LanguageSettingRow(
-                label = stringResource(R.string.settings_learning),
-                language = targetLanguage,
-                onChangeClick = {openDialog = LanguageDialog.Target}
-            )
-            when (openDialog){
-                LanguageDialog.Source -> ChangeLanguageDialog(
-                    title = stringResource(R.string.settings_change_spoken_language),
-                    onDismiss = {openDialog = null},
-                    onSelect = {lang ->
-                        onSourceLanguageChange(lang)
-                        openDialog = null
-                    }
+            ElevatedCard(
+                elevation = CardDefaults.cardElevation(
+                    defaultElevation = 6.dp
                 )
-                LanguageDialog.Target -> ChangeLanguageDialog(
-                    title = stringResource(R.string.settings_change_learning_language),
-                    onDismiss = {openDialog = null},
-                    onSelect = {lang ->
-                        onTargetLanguageChange(lang)
-                        openDialog = null
-                    }
+            ) {
+                var openDialog by remember { mutableStateOf<LanguageDialog?>(null) }
+                LanguageSettingRow(
+                    label = stringResource(R.string.settings_speaking),
+                    language = sourceLanguage,
+                    onChangeClick = { openDialog = LanguageDialog.Source }
                 )
-                null -> Unit
+                LanguageSettingRow(
+                    label = stringResource(R.string.settings_learning),
+                    language = targetLanguage,
+                    onChangeClick = { openDialog = LanguageDialog.Target }
+                )
+                when (openDialog) {
+                    LanguageDialog.Source -> ChangeLanguageDialog(
+                        title = stringResource(R.string.settings_change_spoken_language),
+                        onDismiss = { openDialog = null },
+                        onSelect = { lang ->
+                            onSourceLanguageChange(lang)
+                            openDialog = null
+                        }
+                    )
+
+                    LanguageDialog.Target -> ChangeLanguageDialog(
+                        title = stringResource(R.string.settings_change_learning_language),
+                        onDismiss = { openDialog = null },
+                        onSelect = { lang ->
+                            onTargetLanguageChange(lang)
+                            openDialog = null
+                        }
+                    )
+
+                    null -> Unit
+                }
+
+            }
+            ElevatedCard(
+                modifier = Modifier.padding(top = 10.dp),
+                elevation = CardDefaults.cardElevation(
+                    defaultElevation = 6.dp
+                )
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_playback_speed),
+                    modifier = Modifier
+                        .padding(top = 12.dp, start = 15.dp),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.5.sp
+                )
+                Row(
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    listOf(0.5f, 0.7f, 1f, 1.3f).forEach { speed ->
+                        SpeedButtons(
+                            label = "${speed}x",
+                            selected = speed == playbackSpeed,
+                            onClick = { onPlaybackSpeedClick(speed) }
+                        )
+                    }
+                }
             }
 
-        }
-        ElevatedCard(
-            modifier = Modifier.padding(top = 10.dp),
-            elevation = CardDefaults.cardElevation(
-                defaultElevation = 6.dp
-            )
-        ) {
-            Text(text = stringResource(R.string.settings_playback_speed),
-                modifier = Modifier
-                    .padding(top = 12.dp, start = 15.dp),
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.5.sp)
-            Row(
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                modifier = Modifier.fillMaxWidth()
+            ElevatedCard(
+                modifier = Modifier.padding(top = 10.dp),
+                elevation = CardDefaults.cardElevation(
+                    defaultElevation = 6.dp
+                )
             ) {
-                listOf(0.5f,0.7f,1f,1.3f).forEach { speed ->
-                    SpeedButtons(
-                        label = "${speed}x",
-                        selected = speed == playbackSpeed,
-                        onClick = {onPlaybackSpeedClick(speed)}
+                SettingsSwitches(
+                    stringResource(R.string.settings_auto_play_translation),
+                    autoPlayTranslation,
+                    onAutoPlaySwitch
+                )
+                SettingsSwitches(
+                    stringResource(R.string.settings_save_every_sentence),
+                    autoSaveSentence,
+                    onAutoSaveSentenceSwitch
+                )
+                SettingsSwitches(
+                    stringResource(R.string.settings_suggest_related_forms),
+                    suggestForms,
+                    onSuggestFormsSwitch
+                )
+                SettingsSwitches(
+                    stringResource(R.string.settings_daily_practice_reminder),
+                    dailyPracticeReminder,
+                    onDailyPracticeSwitch
+                )
+
+            }
+            Spacer(modifier = Modifier.weight(1.004f))
+            ElevatedButton(
+                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFC62828),
+                    contentColor = Color.White
+                ),
+                onClick = {},
+                shape = CircleShape
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "Log out",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.5.sp
                     )
                 }
             }
         }
-
-        ElevatedCard(
-            modifier = Modifier.padding(top = 10.dp),
-            elevation = CardDefaults.cardElevation(
-                defaultElevation = 6.dp
-            )
-        ) {
-            SettingsSwitches(stringResource(R.string.settings_auto_play_translation), autoPlayTranslation, onAutoPlaySwitch )
-            SettingsSwitches(stringResource(R.string.settings_save_every_sentence), autoSaveSentence, onAutoSaveSentenceSwitch)
-            SettingsSwitches(stringResource(R.string.settings_suggest_related_forms), suggestForms, onSuggestFormsSwitch)
-            SettingsSwitches(stringResource(R.string.settings_daily_practice_reminder), dailyPracticeReminder, onDailyPracticeSwitch)
-
-        }
     }
-
-}
 
 @Composable
 private fun SpeedButtons(
