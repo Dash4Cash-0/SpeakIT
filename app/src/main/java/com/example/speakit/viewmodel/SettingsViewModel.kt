@@ -72,9 +72,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun signOutUser(){
+    fun signOutUser(onSuccess: () -> Unit){
         viewModelScope.launch {
             logoutUser()
+            onSuccess()
         }
     }
 }

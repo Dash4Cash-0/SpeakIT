@@ -71,8 +71,7 @@ fun Settings(viewModel: SettingsViewModel = viewModel(),
         onTargetLanguageChange = viewModel::setTargetLanguage,
         playbackSpeed = playbackSpeed,
         onPlaybackSpeedClick = viewModel::setPlaybackSpeed,
-        onLogout = viewModel::signOutUser,
-        onLogoutSuccess = onLogoutSuccess
+        onLogout = { viewModel.signOutUser(onLogoutSuccess) },
     )
 
 }
@@ -94,7 +93,6 @@ fun SettingsContent(
     playbackSpeed: Float,
     onPlaybackSpeedClick: (Float) -> Unit,
     onLogout: () -> Unit,
-    onLogoutSuccess: () -> Unit
 
 ){
     FormScreen {
@@ -201,7 +199,9 @@ fun SettingsContent(
             }
             Spacer(modifier = Modifier.weight(1.004f))
             ElevatedButton(
-                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 10.dp),
                 elevation = ButtonDefaults.buttonElevation(
                     defaultElevation = 6.dp
                 ),
@@ -211,12 +211,13 @@ fun SettingsContent(
                 ),
                 onClick = {
                     onLogout()
-                    onLogoutSuccess()
                 },
                 shape = CircleShape
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(8.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -304,9 +305,6 @@ fun SettingsPreview(){
                     onSuggestFormsSwitch = {},
                     onDailyPracticeSwitch = {},
                     onLogout = {},
-                    onLogoutSuccess = {}
-
-
                 )
             }
         }
