@@ -236,13 +236,9 @@ fun LoginContent(
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(text = stringResource(R.string.login_signIn),
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.5.sp)
                 if (isLoading){
                     CircularProgressIndicator(
                         modifier = Modifier.size(20.dp),
@@ -250,6 +246,11 @@ fun LoginContent(
                         color = LocalContentColor.current
                     )
                 }else{
+                    Text(text = stringResource(R.string.login_signIn),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.5.sp)
+                    Spacer(modifier = Modifier.width(8.dp))
                     Icon(imageVector = Icons.AutoMirrored.Outlined.Login, contentDescription = null)
                 }
             }
