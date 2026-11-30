@@ -41,9 +41,9 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
             } catch (e: AuthRestException) {
                 _uiState.value = LoginUiState.Error(messageFor(e.errorCode))
             } catch (e: HttpRequestException) {
-                _uiState.value = LoginUiState.Error(R.string.login_errorNetwork)
+                _uiState.value = LoginUiState.Error(R.string.error_network)
             } catch (e: Exception) {
-                _uiState.value = LoginUiState.Error(R.string.login_errorUnknown)
+                _uiState.value = LoginUiState.Error(R.string.error_unknown)
             }
         }
 
@@ -53,8 +53,8 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
     private fun messageFor(code: AuthErrorCode?): Int = when (code) {
         AuthErrorCode.InvalidCredentials -> R.string.login_errorInvalidCredentials
         AuthErrorCode.EmailNotConfirmed -> R.string.login_errorNotConfirmed
-        AuthErrorCode.OverRequestRateLimit -> R.string.login_errorRateLimit
-        else -> R.string.login_errorUnknown
+        AuthErrorCode.OverRequestRateLimit -> R.string.error_rateLimit
+        else -> R.string.error_unknown
     }
 
 }

@@ -39,9 +39,9 @@ class RegisterViewModel(application: Application) : AndroidViewModel(application
             } catch (e: AuthRestException) {
                 _uiState.value = RegisterUiState.Error(messageFor(e.errorCode))
             } catch (e: HttpRequestException) {
-                _uiState.value = RegisterUiState.Error(R.string.register_errorNetwork)
+                _uiState.value = RegisterUiState.Error(R.string.error_network)
             } catch (e: Exception) {
-                _uiState.value = RegisterUiState.Error(R.string.register_errorUnknown)
+                _uiState.value = RegisterUiState.Error(R.string.error_unknown)
             }
         }
     }
@@ -54,9 +54,9 @@ class RegisterViewModel(application: Application) : AndroidViewModel(application
         AuthErrorCode.UserAlreadyExists,
         AuthErrorCode.EmailExists -> R.string.register_errorEmailExists
         AuthErrorCode.OverEmailSendRateLimit,
-        AuthErrorCode.OverRequestRateLimit -> R.string.register_errorRateLimit
+        AuthErrorCode.OverRequestRateLimit -> R.string.error_rateLimit
         AuthErrorCode.SignupDisabled,
         AuthErrorCode.EmailProviderDisabled -> R.string.register_errorSignupDisabled
-        else -> R.string.register_errorUnknown
+        else -> R.string.error_unknown
     }
 }

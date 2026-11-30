@@ -1,6 +1,11 @@
 <resources>
     <string name="app_name">SpeakIT</string>
 
+    <!-- Common errors (shared by all screens) -->
+    <string name="error_network">No connection. Check your internet and try again.</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
+    <string name="error_rateLimit">Too many attempts. Please wait a few minutes and try again.</string>
+
     <!-- Navigation -->
     <string name="nav_login">Login</string>
     <string name="nav_home">Home</string>
@@ -16,10 +21,7 @@
     <string name="login_signIn">SIGN IN</string>
     <string name="login_forgotPassword">Forgot Password?</string>
     <string name="login_errorInvalidCredentials">Incorrect email or password</string>
-    <string name="login_errorUnknown">Could not login, please try again</string>
-    <string name="login_errorNetwork">No connection. Check your internet and try again.</string>
     <string name="login_errorNotConfirmed">Please confirm your email first</string>
-    <string name="login_errorRateLimit">Too many attempts. Please wait a few minutes and try again.</string>
 
     <!-- Register -->
     <string name="register_account">CREATE ACCOUNT</string>
@@ -44,12 +46,9 @@
     <string name="register_terms">Terms</string>
     <string name="register_and">and</string>
     <string name="register_privacyPolicy">Privacy Policy</string>
-    <string name="register_errorNetwork">No connection. Check your internet and try again.</string>
-    <string name="register_errorUnknown">Something went wrong. Please try again.</string>
     <string name="register_errorWeakPassword">That password is too weak. Try a longer one.</string>
     <string name="register_errorInvalidEmail">That email address doesn\'t look right.</string>
     <string name="register_errorEmailExists">An account with this email already exists.</string>
-    <string name="register_errorRateLimit">Too many attempts. Please wait a few minutes and try again.</string>
     <string name="register_errorSignupDisabled">Sign-up is currently unavailable.</string>
     <string name="register_checkEmail">Account created! Check your email to confirm it.</string>
 

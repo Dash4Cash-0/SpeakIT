@@ -1,16 +1,36 @@
 package com.example.speakit.viewmodel
 
 import android.app.Application
+import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.speakit.R
 import com.example.speakit.db.repo.UserPreferenceRepo
 import com.example.speakit.network.logoutUser
+import com.example.speakit.viewmodel.LoginViewModel.LoginUiState
+import io.github.jan.supabase.auth.exception.AuthErrorCode
+import io.github.jan.supabase.auth.exception.AuthRestException
+import io.github.jan.supabase.exceptions.HttpRequestException
+import io.github.jan.supabase.exceptions.RestException
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlin.coroutines.cancellation.CancellationException
 
 class SettingsViewModel(application: Application) : AndroidViewModel(application) {
+
+    sealed interface SettingsUiState {
+        data object Idle : SettingsUiState
+        data object Loading : SettingsUiState
+        data object Success : SettingsUiState
+        data class Error(@StringRes val messageRes: Int) : SettingsUiState
+    }
+
+    private val _uiState = MutableStateFlow<SettingsUiState>(SettingsUiState.Idle)
+
+    val uiState: StateFlow<SettingsUiState> = _uiState
 
     private val repo = UserPreferenceRepo(application)
 
@@ -74,8 +94,20 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     fun signOutUser(onSuccess: () -> Unit){
         viewModelScope.launch {
-            logoutUser()
-            onSuccess()
+            try {
+                logoutUser()
+                onSuccess()
+                _uiState.value = SettingsUiState.Success
+            }catch (e: CancellationException) {
+                throw e
+            } catch (e: RestException) {
+                onSuccess()
+            } catch (e: HttpRequestException) {
+                _uiState.value = SettingsUiState.Error(R.string.error_network)
+            } catch (e: Exception) {
+                _uiState.value = SettingsUiState.Error(R.string.error_unknown)
+            }
         }
     }
+
 }
