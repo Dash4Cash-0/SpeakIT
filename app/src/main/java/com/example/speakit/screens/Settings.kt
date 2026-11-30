@@ -6,12 +6,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -40,6 +46,7 @@ import com.example.speakit.components.FormScreen
 import com.example.speakit.components.LanguageSettingRow
 import com.example.speakit.navigation.BottomNavbar
 import com.example.speakit.ui.theme.SpeakITTheme
+import com.example.speakit.viewmodel.LoginViewModel
 import com.example.speakit.viewmodel.SettingsViewModel
 
 private enum class LanguageDialog{Source, Target}
@@ -54,6 +61,7 @@ fun Settings(viewModel: SettingsViewModel = viewModel(),
     val suggestForms by viewModel.suggestForms.collectAsState()
     val dailyPracticeReminder by viewModel.dailyPracticeReminder.collectAsState()
     val playbackSpeed by viewModel.playbackSpeed.collectAsState()
+    val uiState by viewModel.uiState.collectAsState()
 
 
     SettingsContent(
@@ -72,6 +80,7 @@ fun Settings(viewModel: SettingsViewModel = viewModel(),
         playbackSpeed = playbackSpeed,
         onPlaybackSpeedClick = viewModel::setPlaybackSpeed,
         onLogout = { viewModel.signOutUser(onLogoutSuccess) },
+        uiState = uiState
     )
 
 }
@@ -93,9 +102,11 @@ fun SettingsContent(
     playbackSpeed: Float,
     onPlaybackSpeedClick: (Float) -> Unit,
     onLogout: () -> Unit,
+    uiState: SettingsViewModel.SettingsUiState
 
 ){
     FormScreen {
+        val isLoading = uiState is SettingsViewModel.SettingsUiState.Loading
             Text(
                 text = stringResource(R.string.nav_settings),
                 modifier = Modifier.padding(6.dp),
@@ -198,6 +209,15 @@ fun SettingsContent(
 
             }
             Spacer(modifier = Modifier.weight(1.004f))
+            when(uiState){
+                is SettingsViewModel.SettingsUiState.Error -> Text(
+                    text = stringResource(uiState.messageRes),
+                    color = Color.Red,
+                    fontSize = 12.sp,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+                else -> {}
+            }
             ElevatedButton(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -205,6 +225,7 @@ fun SettingsContent(
                 elevation = ButtonDefaults.buttonElevation(
                     defaultElevation = 6.dp
                 ),
+                enabled = !isLoading,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xFFC62828),
                     contentColor = Color.White
@@ -221,12 +242,24 @@ fun SettingsContent(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        "Log out",
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 1.5.sp
-                    )
+                    if (isLoading){
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.dp,
+                            color = LocalContentColor.current
+                        )
+                    }else{
+                            Text(
+                                "Log out",
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = 1.5.sp
+                            )
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Outlined.Logout,
+                            contentDescription = null
+                        )
+                        }
                 }
             }
         }
@@ -305,6 +338,7 @@ fun SettingsPreview(){
                     onSuggestFormsSwitch = {},
                     onDailyPracticeSwitch = {},
                     onLogout = {},
+                    uiState = SettingsViewModel.SettingsUiState.Idle
                 )
             }
         }

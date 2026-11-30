@@ -7,9 +7,6 @@ import androidx.lifecycle.viewModelScope
 import com.example.speakit.R
 import com.example.speakit.db.repo.UserPreferenceRepo
 import com.example.speakit.network.logoutUser
-import com.example.speakit.viewmodel.LoginViewModel.LoginUiState
-import io.github.jan.supabase.auth.exception.AuthErrorCode
-import io.github.jan.supabase.auth.exception.AuthRestException
 import io.github.jan.supabase.exceptions.HttpRequestException
 import io.github.jan.supabase.exceptions.RestException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,7 +21,6 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     sealed interface SettingsUiState {
         data object Idle : SettingsUiState
         data object Loading : SettingsUiState
-        data object Success : SettingsUiState
         data class Error(@StringRes val messageRes: Int) : SettingsUiState
     }
 
@@ -94,10 +90,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     fun signOutUser(onSuccess: () -> Unit){
         viewModelScope.launch {
+            _uiState.value = SettingsUiState.Loading
             try {
                 logoutUser()
                 onSuccess()
-                _uiState.value = SettingsUiState.Success
             }catch (e: CancellationException) {
                 throw e
             } catch (e: RestException) {
