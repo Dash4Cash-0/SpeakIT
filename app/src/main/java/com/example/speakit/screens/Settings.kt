@@ -12,6 +12,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -45,6 +46,7 @@ import com.example.speakit.R
 import com.example.speakit.components.ChangeLanguageDialog
 import com.example.speakit.components.FormScreen
 import com.example.speakit.components.LanguageSettingRow
+import com.example.speakit.components.WarningDialog
 import com.example.speakit.navigation.BottomNavbar
 import com.example.speakit.ui.theme.SpeakITTheme
 import com.example.speakit.viewmodel.SettingsViewModel
@@ -231,6 +233,7 @@ fun SettingsContent(
                     contentColor = Color.White
                 ),
                 onClick = {
+
                     onLogout()
                 },
                 shape = CircleShape
