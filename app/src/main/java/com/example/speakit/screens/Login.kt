@@ -276,9 +276,6 @@ fun LoginContent(
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.5.sp)
-                Text("(Not available in beta)",
-                    fontSize = 8.sp,
-                    fontWeight = FontWeight.Bold)
             }
         }
         Row(
