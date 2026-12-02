@@ -109,6 +109,9 @@ fun SettingsContent(
 ){
     FormScreen {
         val isLoading = uiState is SettingsViewModel.SettingsUiState.Loading
+        var openDialog by remember { mutableStateOf<LanguageDialog?>(null) }
+        var showLogoutDialog by remember { mutableStateOf(false) }
+
             Text(
                 text = stringResource(R.string.nav_settings),
                 modifier = Modifier.padding(6.dp),
@@ -120,7 +123,7 @@ fun SettingsContent(
                     defaultElevation = 6.dp
                 )
             ) {
-                var openDialog by remember { mutableStateOf<LanguageDialog?>(null) }
+
                 LanguageSettingRow(
                     label = stringResource(R.string.settings_speaking),
                     language = sourceLanguage,
@@ -233,8 +236,7 @@ fun SettingsContent(
                     contentColor = Color.White
                 ),
                 onClick = {
-
-                    onLogout()
+                    showLogoutDialog = true
                 },
                 shape = CircleShape
             ) {
@@ -265,6 +267,20 @@ fun SettingsContent(
                         )
                     }
                 }
+            }
+            if (showLogoutDialog) {
+                WarningDialog(
+                    icon = Icons.Default.Warning,
+                    dialogTitle = stringResource(R.string.settings_logout_dialog_title),
+                    dialogText = stringResource(R.string.settings_logout_dialog_text),
+                    confirmText = stringResource(R.string.settings_logout_dialog_confirm),
+                    dismissText = stringResource(R.string.settings_logout_dialog_dismiss),
+                    onConfirmation = {
+                        showLogoutDialog = false
+                        onLogout()
+                    },
+                    onDismissRequest = { showLogoutDialog = false }
+                )
             }
         }
     }

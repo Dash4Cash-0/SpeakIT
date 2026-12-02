@@ -88,6 +88,10 @@
     <string name="settings_suggest_related_forms">Suggest related forms</string>
     <string name="settings_daily_practice_reminder">Daily practice reminder</string>
     <string name="settings_logout">Log out</string>
+    <string name="settings_logout_dialog_title">Log out?</string>
+    <string name="settings_logout_dialog_text">Do you really want to log out?</string>
+    <string name="settings_logout_dialog_confirm">Yes</string>
+    <string name="settings_logout_dialog_dismiss">No</string>
 
     <!-- SentenceDetails -->
     <string name="nav_sentence">Sentence</string>
