@@ -7,6 +7,7 @@ import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.speakit.model.Language
 import com.example.speakit.screens.SettingsContent
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -29,8 +30,8 @@ class SettingsContentTest {
         // Arrange
         composeRule.setContent {
             SettingsContent(
-                sourceLanguage = "English",
-                targetLanguage = "Italian",
+                sourceLanguage = Language.ENGLISH,
+                targetLanguage = Language.ITALIAN,
                 autoPlayTranslation = true,
                 autoSaveSentence = false,
                 suggestForms = false,
@@ -59,8 +60,8 @@ class SettingsContentTest {
         var autoPlayReceived: Boolean? = null
         composeRule.setContent {
             SettingsContent(
-                sourceLanguage = "English",
-                targetLanguage = "Italian",
+                sourceLanguage = Language.ENGLISH,
+                targetLanguage = Language.ITALIAN,
                 autoPlayTranslation = true,
                 autoSaveSentence = false,
                 suggestForms = false,

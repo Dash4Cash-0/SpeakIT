@@ -20,31 +20,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.speakit.R
+import com.example.speakit.model.Language
 
-
-var languageList = listOf(
-    "\uD83C\uDDEC\uD83C\uDDE7 English",
-    "\ud83c\uddea\ud83c\uddf8 Spanish",
-    "\uD83C\uDDEE\uD83C\uDDF9 Italian",
-    "\ud83c\uddf5\ud83c\uddf9 Portuguese",
-    "\ud83c\uddeb\ud83c\uddf7 French",
-    "\ud83c\udde9\ud83c\uddea German",
-    "\ud83c\uddf3\ud83c\uddf1 Dutch",
-    "\ud83c\uddf8\ud83c\uddea Swedish",
-    "\ud83c\uddef\ud83c\uddf5 Japanese",
-    "\ud83c\uddf0\ud83c\uddf7 Korean",
-    "\ud83c\udde8\ud83c\uddf3 Chinese (Mandarin)")
 @Composable
 fun LanguageSettingRow(
     label: String,
-    language: String?,
+    language: Language?,
     onChangeClick: () -> Unit
 ) {
     Row(
         horizontalArrangement = Arrangement.SpaceBetween,
         modifier = Modifier.fillMaxWidth().padding(8.dp)
     ) {
-        Text(text = "$label  $language",
+        Text(text = "$label  ${language?.label.orEmpty()}",
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(10.dp))
         TextButton(colors = ButtonDefaults.textButtonColors(
@@ -59,14 +47,14 @@ fun LanguageSettingRow(
 fun ChangeLanguageDialog(
     title: String,
     onDismiss: () -> Unit,
-    onSelect:(String) -> Unit
+    onSelect:(Language) -> Unit
 ){
     Dialog(onDismissRequest = onDismiss) {
         Card(shape = RoundedCornerShape(16.dp)) {
             Column(modifier = Modifier.padding(16.dp). verticalScroll(rememberScrollState())) {
                 Text(text = title, fontWeight = FontWeight.Bold)
-                languageList.forEach { lang ->
-                    TextButton(onClick = {onSelect(lang); onDismiss()}) { Text(lang) }
+                Language.entries.forEach { lang ->
+                    TextButton(onClick = {onSelect(lang); onDismiss()}) { Text(lang.label) }
                 }
             }
         }

@@ -47,6 +47,7 @@ import com.example.speakit.components.ChangeLanguageDialog
 import com.example.speakit.components.FormScreen
 import com.example.speakit.components.LanguageSettingRow
 import com.example.speakit.components.WarningDialog
+import com.example.speakit.model.Language
 import com.example.speakit.navigation.BottomNavbar
 import com.example.speakit.ui.theme.SpeakITTheme
 import com.example.speakit.viewmodel.SettingsViewModel
@@ -89,8 +90,8 @@ fun Settings(viewModel: SettingsViewModel = viewModel(),
 
 @Composable
 fun SettingsContent(
-    sourceLanguage: String?,
-    targetLanguage: String?,
+    sourceLanguage: Language?,
+    targetLanguage: Language?,
     autoPlayTranslation: Boolean,
     autoSaveSentence: Boolean,
     suggestForms: Boolean,
@@ -99,8 +100,8 @@ fun SettingsContent(
     onAutoSaveSentenceSwitch: (Boolean) -> Unit,
     onSuggestFormsSwitch: (Boolean) -> Unit,
     onDailyPracticeSwitch: (Boolean) -> Unit,
-    onSourceLanguageChange: (String) -> Unit,
-    onTargetLanguageChange: (String) -> Unit,
+    onSourceLanguageChange: (Language) -> Unit,
+    onTargetLanguageChange: (Language) -> Unit,
     playbackSpeed: Float,
     onPlaybackSpeedClick: (Float) -> Unit,
     onLogout: () -> Unit,
@@ -343,8 +344,8 @@ fun SettingsPreview(){
         ) { innerPadding ->
             Box(modifier = Modifier.padding(innerPadding)){
                 SettingsContent(
-                    sourceLanguage = "English",
-                    targetLanguage = "Italian",
+                    sourceLanguage = Language.ENGLISH,
+                    targetLanguage = Language.ITALIAN,
                     autoPlayTranslation = true,
                     autoSaveSentence = false,
                     suggestForms = false,

@@ -7,6 +7,7 @@ import android.os.Build
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.speakit.db.repo.UserPreferenceRepo
+import com.example.speakit.model.Language
 import com.example.speakit.network.RetrofitInstance
 import com.example.speakit.network.SpeechRequest
 import com.example.speakit.network.TranslateRequest
@@ -49,9 +50,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private var mediaplayer: MediaPlayer? = null
 
     private val repo = UserPreferenceRepo(application)
-    val sourceLanguage: StateFlow<String?> = repo.sourceLanguage
+    val sourceLanguage: StateFlow<Language?> = repo.sourceLanguage
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
-    val targetLanguage: StateFlow<String?> = repo.targetLanguage
+    val targetLanguage: StateFlow<Language?> = repo.targetLanguage
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     fun startRecording() {
@@ -130,7 +131,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             _error.value = null
             try {
-                val translate = TranslateRequest(text, source, target)
+                val translate = TranslateRequest(text, source.displayName, target.displayName)
                 val response = RetrofitInstance.api.translateText(translate)
                 _translation.value = response.text
                 fetchSpeech()

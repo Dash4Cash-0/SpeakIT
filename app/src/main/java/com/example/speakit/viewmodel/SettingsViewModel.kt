@@ -6,6 +6,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.speakit.R
 import com.example.speakit.db.repo.UserPreferenceRepo
+import com.example.speakit.model.Language
 import com.example.speakit.network.logoutUser
 import io.github.jan.supabase.exceptions.HttpRequestException
 import io.github.jan.supabase.exceptions.RestException
@@ -70,21 +71,21 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
 
 
-    val sourceLanguage: StateFlow<String?> = repo.sourceLanguage
+    val sourceLanguage: StateFlow<Language?> = repo.sourceLanguage
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
-    val targetLanguage: StateFlow<String?> = repo.targetLanguage
+    val targetLanguage: StateFlow<Language?> = repo.targetLanguage
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
-    fun setSourceLanguage(code: String) {
+    fun setSourceLanguage(language: Language) {
         viewModelScope.launch {
-            repo.setSourceLanguage(code)
+            repo.setSourceLanguage(language)
         }
     }
 
-    fun setTargetLanguage(code: String) {
+    fun setTargetLanguage(language: Language) {
         viewModelScope.launch {
-            repo.setTargetLanguage(code)
+            repo.setTargetLanguage(language)
         }
     }
 

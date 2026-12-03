@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.speakit.model.Language
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -62,17 +63,17 @@ class UserPreferenceRepo(private val context: Context) {
         context.dataStore.edit { it[Keys.CATEGORY_CHOICE] = category }
     }
 
-    val sourceLanguage: Flow<String?> = context.dataStore.data
-        .map { it[Keys.SOURCE_LANGUAGE] }
+    val sourceLanguage: Flow<Language?> = context.dataStore.data
+        .map { Language.fromStored(it[Keys.SOURCE_LANGUAGE]) }
 
-    val targetLanguage: Flow<String?> = context.dataStore.data
-        .map { it[Keys.TARGET_LANGUAGE] }
+    val targetLanguage: Flow<Language?> = context.dataStore.data
+        .map { Language.fromStored(it[Keys.TARGET_LANGUAGE]) }
 
-    suspend fun setSourceLanguage(code: String) {
-        context.dataStore.edit { it[Keys.SOURCE_LANGUAGE] = code }
+    suspend fun setSourceLanguage(language: Language) {
+        context.dataStore.edit { it[Keys.SOURCE_LANGUAGE] = language.name }
     }
 
-    suspend fun setTargetLanguage(code: String) {
-        context.dataStore.edit { it[Keys.TARGET_LANGUAGE] = code }
+    suspend fun setTargetLanguage(language: Language) {
+        context.dataStore.edit { it[Keys.TARGET_LANGUAGE] = language.name }
     }
 }

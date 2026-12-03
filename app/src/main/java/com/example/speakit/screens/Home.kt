@@ -52,6 +52,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.example.speakit.R
+import com.example.speakit.model.Language
 import com.example.speakit.navigation.BottomNavbar
 import com.example.speakit.ui.theme.SpeakITTheme
 import com.example.speakit.viewmodel.HomeViewModel
@@ -101,8 +102,8 @@ fun Home(viewModel: HomeViewModel = viewModel()) {
 fun HomeContent(
     transcription: String?,
     isRecording: Boolean,
-    sourceLanguage: String?,
-    targetLanguage: String?,
+    sourceLanguage: Language?,
+    targetLanguage: Language?,
     onMicClick: () -> Unit
 ) {
         val sentenceForms = mutableListOf(
@@ -141,7 +142,7 @@ fun HomeContent(
                         modifier = Modifier.fillMaxWidth()
                             .padding(10.dp)
                     ) {
-                        Text(text = "$sourceLanguage", fontSize = 15.sp,
+                        Text(text = sourceLanguage?.label.orEmpty(), fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.Black,
                             modifier = Modifier.padding(4.dp))
@@ -152,7 +153,7 @@ fun HomeContent(
                                 .background(color = Color(0xFFFFCDD2).copy(alpha = 0.5f), shape = CircleShape)
                                 .padding(8.dp)
                                 .size(15.dp))
-                        Text(text = "$targetLanguage ", fontSize = 15.sp,
+                        Text(text = targetLanguage?.label.orEmpty(), fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.Black,
                             modifier = Modifier.padding(4.dp))
@@ -277,8 +278,8 @@ fun HomePreview() {
         HomeContent(
             transcription = null,
             isRecording = false,
-            sourceLanguage = "English",
-            targetLanguage = "Italian",
+            sourceLanguage = Language.ENGLISH,
+            targetLanguage = Language.ITALIAN,
             onMicClick = {}
         )
     }
@@ -291,8 +292,8 @@ fun HomeRecordingPreview() {
         HomeContent(
             transcription = "Buongiorno, come stai?",
             isRecording = true,
-            sourceLanguage = "English",
-            targetLanguage = "Italian",
+            sourceLanguage = Language.ENGLISH,
+            targetLanguage = Language.ITALIAN,
             onMicClick = {}
         )
     }
@@ -309,8 +310,8 @@ fun HomeWithNavBarPreview() {
                 HomeContent(
                     transcription = null,
                     isRecording = false,
-                    sourceLanguage = "English",
-                    targetLanguage = "Italian",
+                    sourceLanguage = Language.ENGLISH,
+                    targetLanguage = Language.ITALIAN,
                     onMicClick = {}
                 )
             }
