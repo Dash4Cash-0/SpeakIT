@@ -114,7 +114,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun translateText() {
 
-        val text = _transcript.value ?: return
+        val text = _transcript.value?.takeIf { it.isNotBlank() } ?: return
         val source = sourceLanguage.value ?: return
         val target = targetLanguage.value ?: return
 
