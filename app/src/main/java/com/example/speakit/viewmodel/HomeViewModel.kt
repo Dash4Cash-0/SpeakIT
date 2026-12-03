@@ -70,6 +70,15 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
             setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
             setOutputFile(file.absolutePath)
+            setMaxDuration(15_000)
+            setMaxFileSize(1_000_000)
+            setOnInfoListener { _, what, _ ->
+                if (what == MediaRecorder.MEDIA_RECORDER_INFO_MAX_DURATION_REACHED ||
+                    what == MediaRecorder.MEDIA_RECORDER_INFO_MAX_FILESIZE_REACHED)
+                {
+                    stopRecording()
+                }
+            }
             prepare()
             start()
         }
