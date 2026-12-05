@@ -24,6 +24,7 @@ import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
 import retrofit2.HttpException
 import java.io.File
 import java.io.IOException
@@ -116,6 +117,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun uploadRecording() {
         val file = outputFile ?: return
+        val source = sourceLanguage.value ?: return
 
         viewModelScope.launch {
             _isUploading.value = true
@@ -123,8 +125,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             try {
                 val requestBody = file.asRequestBody("audio/mp4".toMediaTypeOrNull())
                 val part = MultipartBody.Part.createFormData("file", file.name, requestBody)
+                val language = source.code.toRequestBody("text/plain".toMediaTypeOrNull())
 
-                val response = RetrofitInstance.api.uploadRecording(part)
+                val response = RetrofitInstance.api.uploadRecording(part, language)
                 _transcript.value = response.text
                 translateText()
             } catch (e: CancellationException) {

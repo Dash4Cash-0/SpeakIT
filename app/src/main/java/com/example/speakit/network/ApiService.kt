@@ -1,6 +1,7 @@
 package com.example.speakit.network
 
 import okhttp3.MultipartBody
+import okhttp3.RequestBody
 import okhttp3.ResponseBody
 import retrofit2.http.Body
 import retrofit2.http.Multipart
@@ -21,7 +22,8 @@ interface ApiService {
     @Multipart
     @POST("transcribe")
     suspend fun uploadRecording(
-        @Part file: MultipartBody.Part
+        @Part file: MultipartBody.Part,
+        @Part("language") language: RequestBody
     ): TextResponse
 
     @POST("translate")

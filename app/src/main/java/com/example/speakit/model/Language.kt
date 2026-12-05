@@ -1,17 +1,18 @@
 package com.example.speakit.model
 
-enum class Language(val flag: String, val displayName: String) {
-    ENGLISH("🇬🇧", "English"),
-    SPANISH("🇪🇸", "Spanish"),
-    ITALIAN("🇮🇹", "Italian"),
-    PORTUGUESE("🇵🇹", "Portuguese"),
-    FRENCH("🇫🇷", "French"),
-    GERMAN("🇩🇪", "German"),
-    DUTCH("🇳🇱", "Dutch"),
-    SWEDISH("🇸🇪", "Swedish"),
-    JAPANESE("🇯🇵", "Japanese"),
-    KOREAN("🇰🇷", "Korean"),
-    CHINESE_MANDARIN("🇨🇳", "Chinese (Mandarin)");
+// displayName must match `Languages` and code must match `LanguageCode` in the backend (app/main.py)
+enum class Language(val flag: String, val displayName: String, val code: String) {
+    ENGLISH("🇬🇧", "English", "en"),
+    SPANISH("🇪🇸", "Spanish", "es"),
+    ITALIAN("🇮🇹", "Italian", "it"),
+    PORTUGUESE("🇵🇹", "Portuguese", "pt"),
+    FRENCH("🇫🇷", "French", "fr"),
+    GERMAN("🇩🇪", "German", "de"),
+    DUTCH("🇳🇱", "Dutch", "nl"),
+    SWEDISH("🇸🇪", "Swedish", "sv"),
+    JAPANESE("🇯🇵", "Japanese", "ja"),
+    KOREAN("🇰🇷", "Korean", "ko"),
+    CHINESE_MANDARIN("🇨🇳", "Chinese (Mandarin)", "zh");
 
     val label: String get() = "$flag $displayName"
 
