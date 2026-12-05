@@ -61,7 +61,7 @@ import com.example.speakit.viewmodel.HomeViewModel
 fun Home(viewModel: HomeViewModel = viewModel()) {
     val transcription by viewModel.transcript.collectAsState()
     //val translation by viewModel.translation.collectAsState()
-    //val error by viewModel.error.collectAsState()
+    val uiState by viewModel.uiState.collectAsState()
     val sourceLanguage by viewModel.sourceLanguage.collectAsState()
     val targetLanguage by viewModel.targetLanguage.collectAsState()
     val context = LocalContext.current

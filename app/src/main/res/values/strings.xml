@@ -66,6 +66,9 @@
     <string name="home_tap_and_say">Tap and say a sentence</string>
     <string name="home_start_recording">Start recording</string>
     <string name="home_stop_recording">Stop recording</string>
+    <string name="home_errorTooLong">Recording is too long. Try a shorter phrase.</string>
+    <string name="home_errorNotCaught">Didn\'t catch that. Try again.</string>
+    <string name="home_errorPlayback">Couldn\'t play the translation.</string>
 
     <!-- Library -->
     <plurals name="library_saved_count">

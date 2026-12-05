@@ -4,8 +4,10 @@ import android.app.Application
 import android.media.MediaPlayer
 import android.media.MediaRecorder
 import android.os.Build
+import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.speakit.R
 import com.example.speakit.db.repo.UserPreferenceRepo
 import com.example.speakit.model.Language
 import com.example.speakit.network.RetrofitInstance
@@ -22,9 +24,22 @@ import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
+import retrofit2.HttpException
 import java.io.File
+import java.io.IOException
+import kotlin.coroutines.cancellation.CancellationException
 
 class HomeViewModel(application: Application) : AndroidViewModel(application) {
+
+
+    sealed interface HomeUiState {
+        data object Idle : HomeUiState
+        data class Error(@StringRes val messageRes: Int) : HomeUiState
+    }
+
+    private val _uiState = MutableStateFlow<HomeUiState>(HomeUiState.Idle)
+
+    val uiState: StateFlow<HomeUiState> = _uiState
 
     private val _isRecording = MutableStateFlow(false)
     val isRecording: StateFlow<Boolean> = _isRecording
@@ -40,9 +55,6 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _speechFile = MutableStateFlow<File?>(null)
     val speechFile: StateFlow<File?> = _speechFile
-
-    private val _error = MutableStateFlow<String?>(null)
-    val error: StateFlow<String?> = _error
 
     private var recorder: MediaRecorder? = null
     private var outputFile: File? = null
@@ -106,7 +118,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
         viewModelScope.launch {
             _isUploading.value = true
-            _error.value = null
+            _uiState.value = HomeUiState.Idle
             try {
                 val requestBody = file.asRequestBody("audio/mp4".toMediaTypeOrNull())
                 val part = MultipartBody.Part.createFormData("file", file.name, requestBody)
@@ -114,8 +126,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 val response = RetrofitInstance.api.uploadRecording(part)
                 _transcript.value = response.text
                 translateText()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: HttpException) {
+                _uiState.value = HomeUiState.Error(mapHttpError(e.code()))
+            } catch (e: IOException) {
+                _uiState.value = HomeUiState.Error(R.string.error_network)
             } catch (e: Exception) {
-                _error.value = e.message ?: "Upload failed"
+                _uiState.value = HomeUiState.Error(R.string.error_unknown)
             } finally {
                 _isUploading.value = false
             }
@@ -124,20 +142,30 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun translateText() {
 
-        val text = _transcript.value?.takeIf { it.isNotBlank() } ?: return
+        val text = _transcript.value
+        if (text.isNullOrBlank()) {
+            _uiState.value = HomeUiState.Error(R.string.home_errorNotCaught)
+            return
+        }
         val source = sourceLanguage.value ?: return
         val target = targetLanguage.value ?: return
 
         viewModelScope.launch {
-            _error.value = null
+            _uiState.value = HomeUiState.Idle
             try {
                 val translate = TranslateRequest(text, source.displayName, target.displayName)
                 val response = RetrofitInstance.api.translateText(translate)
                 _translation.value = response.text
                 fetchSpeech()
 
-            }catch (e: Exception){
-                _error.value = e.message ?: "Translation failed"
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: HttpException) {
+                _uiState.value = HomeUiState.Error(mapHttpError(e.code()))
+            } catch (e: IOException) {
+                _uiState.value = HomeUiState.Error(R.string.error_network)
+            } catch (e: Exception) {
+                _uiState.value = HomeUiState.Error(R.string.error_unknown)
             }
 
         }
@@ -149,7 +177,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         val context = getApplication<Application>()
 
         viewModelScope.launch {
-            _error.value = null
+            _uiState.value = HomeUiState.Idle
             try {
                 val speechReq = SpeechRequest(text)
                 val speechResponse = RetrofitInstance.api.getSpeech(speechReq)
@@ -165,8 +193,14 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 _speechFile.value = file
                 playSpeech()
 
-            }catch (e: Exception){
-                _error.value = e.message ?: "Failed to playback audio"
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: HttpException) {
+                _uiState.value = HomeUiState.Error(mapHttpError(e.code()))
+            } catch (e: IOException) {
+                _uiState.value = HomeUiState.Error(R.string.error_network)
+            } catch (e: Exception) {
+                _uiState.value = HomeUiState.Error(R.string.error_unknown)
             }
         }
     }
@@ -178,7 +212,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         mediaplayer = MediaPlayer()
 
         viewModelScope.launch {
-            _error.value = null
+            _uiState.value = HomeUiState.Idle
             try {
                 val speed = repo.playbackSpeed.first()
                 withContext(Dispatchers.IO) {
@@ -187,10 +221,19 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 mediaplayer?.let { it.playbackParams = it.playbackParams.setSpeed(speed) }
                 mediaplayer?.start()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                _error.value = e.message ?: "Failed to play audio"
+                _uiState.value = HomeUiState.Error(R.string.home_errorPlayback)
             }
         }
+    }
+
+    @StringRes
+    private fun mapHttpError(code: Int): Int = when (code) {
+        413 -> R.string.home_errorTooLong
+        429 -> R.string.error_rateLimit
+        else -> R.string.error_unknown // 422, 500 and anything else
     }
 
     override fun onCleared() {
