@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -28,6 +29,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -78,6 +80,7 @@ fun Home(viewModel: HomeViewModel = viewModel()) {
         transcription = transcription,
         isRecording = isRecording,
         sourceLanguage = sourceLanguage,
+        uiState = uiState,
         targetLanguage = targetLanguage,
         onMicClick = {
             if (isRecording) {
@@ -104,7 +107,8 @@ fun HomeContent(
     isRecording: Boolean,
     sourceLanguage: Language?,
     targetLanguage: Language?,
-    onMicClick: () -> Unit
+    onMicClick: () -> Unit,
+    uiState: HomeViewModel.HomeUiState = HomeViewModel.HomeUiState.Idle
 ) {
         val sentenceForms = mutableListOf(
             "Example Sentence 1",
@@ -191,6 +195,14 @@ fun HomeContent(
                         fontWeight = FontWeight.ExtraBold,
                         textAlign = TextAlign.Start
                     )
+                    Spacer(modifier = Modifier.weight(1f))
+                    if (uiState is HomeViewModel.HomeUiState.Error) {
+                        Text(
+                            stringResource(uiState.messageRes),
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                        )
+                    }
                 }
             var expanded by remember { mutableStateOf(false) }
             ElevatedCard(
@@ -225,7 +237,6 @@ fun HomeContent(
             }
                 /*Column {
                     translation?.let { Text(it) }
-                    error?.let { Text(it) }
                 }*/
                 Row(
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -271,33 +282,7 @@ fun HomeContent(
         }
 }
 
-@Preview(showBackground = true, apiLevel = 36)
-@Composable
-fun HomePreview() {
-    SpeakITTheme {
-        HomeContent(
-            transcription = null,
-            isRecording = false,
-            sourceLanguage = Language.ENGLISH,
-            targetLanguage = Language.ITALIAN,
-            onMicClick = {}
-        )
-    }
-}
 
-@Preview(showBackground = true, apiLevel = 36, name = "Recording")
-@Composable
-fun HomeRecordingPreview() {
-    SpeakITTheme {
-        HomeContent(
-            transcription = "Buongiorno, come stai?",
-            isRecording = true,
-            sourceLanguage = Language.ENGLISH,
-            targetLanguage = Language.ITALIAN,
-            onMicClick = {}
-        )
-    }
-}
 
 @Preview(showBackground = true, apiLevel = 36, name = "With Nav Bar")
 @Composable
@@ -312,7 +297,8 @@ fun HomeWithNavBarPreview() {
                     isRecording = false,
                     sourceLanguage = Language.ENGLISH,
                     targetLanguage = Language.ITALIAN,
-                    onMicClick = {}
+                    onMicClick = {},
+                    uiState = HomeViewModel.HomeUiState.Idle
                 )
             }
         }

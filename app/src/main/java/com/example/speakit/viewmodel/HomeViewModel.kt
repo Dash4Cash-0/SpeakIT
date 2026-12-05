@@ -68,6 +68,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     fun startRecording() {
+        _uiState.value = HomeUiState.Idle
         val context = getApplication<Application>()
         val file = File(context.cacheDir, "recording_${System.currentTimeMillis()}.m4a")
 
