@@ -336,7 +336,8 @@ fun RegisterContent(
                         color = LocalContentColor.current
                     )
                 }else{
-                    Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
+                    Icon(Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null)
                 }
             }
         }
@@ -368,9 +369,6 @@ fun RegisterContent(
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.5.sp
                 )
-                Text("(Not available in beta)",
-                    fontSize = 8.sp,
-                    fontWeight = FontWeight.Bold)
             }
         }
         Row(
