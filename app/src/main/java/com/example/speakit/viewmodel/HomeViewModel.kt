@@ -112,7 +112,6 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         _isRecording.value = false
 
         uploadRecording()
-
     }
 
     private fun uploadRecording() {
