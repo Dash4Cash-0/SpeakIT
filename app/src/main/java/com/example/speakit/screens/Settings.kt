@@ -60,7 +60,6 @@ fun Settings(viewModel: SettingsViewModel = viewModel(),
     val sourceLanguage by viewModel.sourceLanguage.collectAsState()
     val targetLanguage by viewModel.targetLanguage.collectAsState()
     val autoPlayTranslation by viewModel.autoPlayTranslation.collectAsState()
-    val autoSaveSentence by viewModel.autoSaveSentence.collectAsState()
     val suggestForms by viewModel.suggestForms.collectAsState()
     val dailyPracticeReminder by viewModel.dailyPracticeReminder.collectAsState()
     val playbackSpeed by viewModel.playbackSpeed.collectAsState()
@@ -71,11 +70,9 @@ fun Settings(viewModel: SettingsViewModel = viewModel(),
         sourceLanguage = sourceLanguage,
         targetLanguage = targetLanguage,
         autoPlayTranslation = autoPlayTranslation,
-        autoSaveSentence = autoSaveSentence,
         suggestForms = suggestForms,
         dailyPracticeReminder = dailyPracticeReminder,
         onAutoPlaySwitch = viewModel::setAutoPlayTranslation,
-        onAutoSaveSentenceSwitch = viewModel::setAutoSaveSentence,
         onSuggestFormsSwitch = viewModel::setSuggestForms,
         onDailyPracticeSwitch = viewModel::setDailyPracticeReminder,
         onSourceLanguageChange = viewModel::setSourceLanguage,
@@ -93,11 +90,9 @@ fun SettingsContent(
     sourceLanguage: Language?,
     targetLanguage: Language?,
     autoPlayTranslation: Boolean,
-    autoSaveSentence: Boolean,
     suggestForms: Boolean,
     dailyPracticeReminder: Boolean,
     onAutoPlaySwitch: (Boolean) -> Unit,
-    onAutoSaveSentenceSwitch: (Boolean) -> Unit,
     onSuggestFormsSwitch: (Boolean) -> Unit,
     onDailyPracticeSwitch: (Boolean) -> Unit,
     onSourceLanguageChange: (Language) -> Unit,
@@ -196,11 +191,6 @@ fun SettingsContent(
                     stringResource(R.string.settings_auto_play_translation),
                     autoPlayTranslation,
                     onAutoPlaySwitch
-                )
-                SettingsSwitches(
-                    stringResource(R.string.settings_save_every_sentence),
-                    autoSaveSentence,
-                    onAutoSaveSentenceSwitch
                 )
                 SettingsSwitches(
                     stringResource(R.string.settings_suggest_related_forms),
@@ -347,7 +337,6 @@ fun SettingsPreview(){
                     sourceLanguage = Language.ENGLISH,
                     targetLanguage = Language.ITALIAN,
                     autoPlayTranslation = true,
-                    autoSaveSentence = false,
                     suggestForms = false,
                     dailyPracticeReminder = true,
                     onSourceLanguageChange = {},
@@ -355,7 +344,6 @@ fun SettingsPreview(){
                     playbackSpeed = 1f,
                     onPlaybackSpeedClick = {},
                     onAutoPlaySwitch = {},
-                    onAutoSaveSentenceSwitch = {},
                     onSuggestFormsSwitch = {},
                     onDailyPracticeSwitch = {},
                     onLogout = {},

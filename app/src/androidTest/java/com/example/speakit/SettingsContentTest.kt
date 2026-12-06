@@ -9,6 +9,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.speakit.model.Language
 import com.example.speakit.screens.SettingsContent
+import com.example.speakit.viewmodel.SettingsViewModel
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -33,54 +34,56 @@ class SettingsContentTest {
                 sourceLanguage = Language.ENGLISH,
                 targetLanguage = Language.ITALIAN,
                 autoPlayTranslation = true,
-                autoSaveSentence = false,
                 suggestForms = false,
                 dailyPracticeReminder = true,
                 onAutoPlaySwitch = {},
-                onAutoSaveSentenceSwitch = {},
                 onSuggestFormsSwitch = {},
                 onDailyPracticeSwitch = {},
                 onSourceLanguageChange = {},
                 onTargetLanguageChange = {},
-                onPlaybackSpeedClick = {}
+                playbackSpeed = 1f,
+                onPlaybackSpeedClick = {},
+                onLogout = {},
+                uiState = SettingsViewModel.SettingsUiState.Idle
             )
         }
 
         // Assert
         switchFor("Auto-play translation").assertIsOn()
-        switchFor("Save every sentence").assertIsOff()
         switchFor("Suggest related forms").assertIsOff()
         switchFor("Daily practice reminder").assertIsOn()
     }
 
     @Test
-    fun clickingAutoSaveSwitch_sendsTrueToCallback() {
+    fun clickingSwitches_sendsFlippedValueToCallback() {
         // Arrange
-        var autoSaveReceived: Boolean? = null
+        var suggestFormsReceived: Boolean? = null
         var autoPlayReceived: Boolean? = null
         composeRule.setContent {
             SettingsContent(
                 sourceLanguage = Language.ENGLISH,
                 targetLanguage = Language.ITALIAN,
                 autoPlayTranslation = true,
-                autoSaveSentence = false,
                 suggestForms = false,
                 dailyPracticeReminder = true,
-                onAutoPlaySwitch = {autoPlayReceived = it},
-                onAutoSaveSentenceSwitch = { autoSaveReceived = it },
-                onSuggestFormsSwitch = {},
+                onAutoPlaySwitch = { autoPlayReceived = it },
+                onSuggestFormsSwitch = { suggestFormsReceived = it },
                 onDailyPracticeSwitch = {},
                 onSourceLanguageChange = {},
                 onTargetLanguageChange = {},
-                onPlaybackSpeedClick = {}
+                playbackSpeed = 1f,
+                onPlaybackSpeedClick = {},
+                onLogout = {},
+                uiState = SettingsViewModel.SettingsUiState.Idle
             )
         }
 
-        switchFor("Save every sentence").performClick()
+        // Act
+        switchFor("Suggest related forms").performClick()
         switchFor("Auto-play translation").performClick()
 
-        assertEquals(true, autoSaveReceived)
+        // Assert
+        assertEquals(true, suggestFormsReceived)
         assertEquals(false, autoPlayReceived)
-
     }
 }

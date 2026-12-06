@@ -22,7 +22,6 @@ class UserPreferenceRepo(private val context: Context) {
         val SOURCE_LANGUAGE = stringPreferencesKey("source_language")
         val TARGET_LANGUAGE = stringPreferencesKey("target_language")
         val AUTO_PLAY = booleanPreferencesKey("auto_play")
-        val SAVE_SENTENCE = booleanPreferencesKey("save_sentence")
         val SUGGEST_FORMS = booleanPreferencesKey("suggest_forms")
         val DAILY_PRACTICE_REMINDER = booleanPreferencesKey("daily_practice_reminder")
         val PLAYBACK_SPEED = floatPreferencesKey("playback_speed")
@@ -33,8 +32,6 @@ class UserPreferenceRepo(private val context: Context) {
         .map { it[Keys.PLAYBACK_SPEED] ?: 1f }
     val autoPlayTranslation: Flow<Boolean> = context.dataStore.data
         .map { it[Keys.AUTO_PLAY] ?: true }
-    val autoSaveSentence: Flow<Boolean> = context.dataStore.data
-        .map { it[Keys.SAVE_SENTENCE] ?: false }
     val suggestForms: Flow<Boolean> = context.dataStore.data
         .map { it[Keys.SUGGEST_FORMS] ?: false }
     val dailyPracticeReminder: Flow<Boolean> = context.dataStore.data
@@ -46,10 +43,6 @@ class UserPreferenceRepo(private val context: Context) {
     }
     suspend fun setAutoPlayTranslation(enabled: Boolean) {
         context.dataStore.edit { it[Keys.AUTO_PLAY] = enabled }
-    }
-
-    suspend fun setAutoSaveSentence(enabled: Boolean) {
-        context.dataStore.edit { it[Keys.SAVE_SENTENCE] = enabled }
     }
 
     suspend fun setSuggestForms(enabled: Boolean) {

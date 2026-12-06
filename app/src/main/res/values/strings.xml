@@ -87,7 +87,6 @@
     <string name="settings_change_learning_language">Change learning language</string>
     <string name="settings_playback_speed">PLAYBACK SPEED</string>
     <string name="settings_auto_play_translation">Auto-play translation</string>
-    <string name="settings_save_every_sentence">Save every sentence</string>
     <string name="settings_suggest_related_forms">Suggest related forms</string>
     <string name="settings_daily_practice_reminder">Daily practice reminder</string>
     <string name="settings_logout">Log out</string>
