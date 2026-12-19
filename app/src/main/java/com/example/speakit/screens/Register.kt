@@ -392,7 +392,7 @@ fun RegisterContent(
 
 @Preview(showBackground = true, apiLevel = 36, name = "Register Preview")
 @Composable
-fun RegisterPreview(){
+private fun RegisterPreview(){
     SpeakITTheme{
         Scaffold { innerPadding ->
             Box(modifier = Modifier.padding(innerPadding)){

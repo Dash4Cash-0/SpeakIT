@@ -327,7 +327,7 @@ private fun SettingsSwitches(
 
 @Preview(showBackground = true, apiLevel = 36, name = "Settings preview")
 @Composable
-fun SettingsPreview(){
+private fun SettingsPreview(){
     SpeakITTheme{
         Scaffold(
             bottomBar = {BottomNavbar(rememberNavController())}

@@ -356,7 +356,7 @@ private fun RotatingPhrase(modifier: Modifier = Modifier){
 
 @Preview(showBackground = true, apiLevel = 36, name = "Login Preview")
 @Composable
-fun LoginPreview(){
+private fun LoginPreview(){
     SpeakITTheme{
         Scaffold { innerPadding ->
             Box(modifier = Modifier.padding(innerPadding)){

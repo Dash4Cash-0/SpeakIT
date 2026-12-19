@@ -286,7 +286,7 @@ fun HomeContent(
 
 @Preview(showBackground = true, apiLevel = 36, name = "With Nav Bar")
 @Composable
-fun HomeWithNavBarPreview() {
+private fun HomeWithNavBarPreview() {
     SpeakITTheme {
         Scaffold(
             bottomBar = { BottomNavbar(rememberNavController()) }

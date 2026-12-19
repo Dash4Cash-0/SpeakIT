@@ -233,7 +233,7 @@ private fun formatDateAdded(millis: Long): String{
 
 @Preview(showBackground = true, apiLevel = 36, name = "Library preview")
 @Composable
-fun LibraryPreview(){
+private fun LibraryPreview(){
     SpeakITTheme{
         Scaffold(
             bottomBar = {BottomNavbar(rememberNavController())}
