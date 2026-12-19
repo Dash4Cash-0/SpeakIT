@@ -6,6 +6,18 @@
     <string name="error_unknown">Something went wrong. Please try again.</string>
     <string name="error_rateLimit">Too many attempts. Please wait a few minutes and try again.</string>
 
+    <!-- Categories (shared by Home and Library, see model/Category.kt) -->
+    <string name="category_general">General</string>
+    <string name="category_greetings">Greetings</string>
+    <string name="category_food">Food &amp; Drink</string>
+    <string name="category_travel">Travel</string>
+    <string name="category_directions">Directions</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_accommodation">Accommodation</string>
+    <string name="category_health">Health</string>
+    <string name="category_social">Social</string>
+    <string name="category_work">Work</string>
+
     <!-- Navigation -->
     <string name="nav_login">Login</string>
     <string name="nav_home">Home</string>

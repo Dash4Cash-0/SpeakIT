@@ -1,5 +1,6 @@
 package com.example.speakit.network
 
+import android.util.Log
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -17,7 +18,6 @@ object RetrofitInstance {
 
     private val authInterceptor = Interceptor{chain ->
         val token = supabase.auth.currentAccessTokenOrNull()
-
         val request = if (token != null) {
             chain.request().newBuilder()
                 .header("Authorization", "Bearer $token")
