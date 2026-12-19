@@ -30,7 +30,6 @@ import com.example.speakit.ui.theme.SpeakITTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 
 @Composable
 fun SaveSentenceDialog(
