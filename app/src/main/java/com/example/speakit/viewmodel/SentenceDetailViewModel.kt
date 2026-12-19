@@ -5,4 +5,6 @@ import androidx.lifecycle.AndroidViewModel
 
 class SentenceDetailViewModel(application: Application): AndroidViewModel(application) {
 
+
+
 }
