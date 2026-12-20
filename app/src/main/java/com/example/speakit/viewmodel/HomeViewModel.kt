@@ -9,6 +9,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.speakit.R
 import com.example.speakit.db.repo.UserPreferenceRepo
+import com.example.speakit.model.Category
 import com.example.speakit.model.Language
 import com.example.speakit.network.RetrofitInstance
 import com.example.speakit.network.SpeechRequest
@@ -57,6 +58,12 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val _speechFile = MutableStateFlow<File?>(null)
     val speechFile: StateFlow<File?> = _speechFile
 
+    private val _isSaveDialogOpen = MutableStateFlow(false)
+    val isSaveDialogOpen: StateFlow<Boolean> = _isSaveDialogOpen
+
+    private val _categoryChoice = MutableStateFlow(Category.GENERAL)
+    val categoryChoice: StateFlow<Category> = _categoryChoice
+
     private var recorder: MediaRecorder? = null
     private var outputFile: File? = null
 
@@ -67,6 +74,28 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
     val targetLanguage: StateFlow<Language?> = repo.targetLanguage
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    fun showSaveDialog(){
+        _isSaveDialogOpen.value = true
+    }
+    fun closeSaveDialog(){
+        _isSaveDialogOpen.value = false
+        _categoryChoice.value = Category.GENERAL
+    }
+
+    fun changeCategory(category: Category) {
+        _categoryChoice.value = category
+    }
+
+    fun saveSentence(){
+        val text = _transcript.value
+        if (text.isNullOrBlank()) {
+            closeSaveDialog()
+            _uiState.value = HomeUiState.Error(R.string.home_errorNotCaught)
+        }
+
+
+    }
 
     fun startRecording() {
         _uiState.value = HomeUiState.Idle
