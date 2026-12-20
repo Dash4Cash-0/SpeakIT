@@ -12,6 +12,7 @@ import com.example.speakit.db.repo.UserPreferenceRepo
 import com.example.speakit.model.Category
 import com.example.speakit.model.Language
 import com.example.speakit.network.RetrofitInstance
+import com.example.speakit.network.SentenceCreateRequest
 import com.example.speakit.network.SpeechRequest
 import com.example.speakit.network.TranslateRequest
 import kotlinx.coroutines.Dispatchers
@@ -92,7 +93,33 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         if (text.isNullOrBlank()) {
             closeSaveDialog()
             _uiState.value = HomeUiState.Error(R.string.home_errorNotCaught)
+            return
         }
+        val translation = translation.value ?: return
+        val source = sourceLanguage.value ?: return
+        val target = targetLanguage.value ?: return
+        val category = categoryChoice.value
+
+        viewModelScope.launch {
+            try {
+                val request = SentenceCreateRequest(
+                    spokenLanguage = source.code,
+                    targetLanguage = target.code, sentence = text,
+                    translation = translation,
+                    category = category.apiName)
+                RetrofitInstance.api.saveSentence(request)
+
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: HttpException) {
+                _uiState.value = HomeUiState.Error(mapHttpError(e.code()))
+            } catch (e: IOException) {
+                _uiState.value = HomeUiState.Error(R.string.error_network)
+            } catch (e: Exception) {
+                _uiState.value = HomeUiState.Error(R.string.error_unknown)
+            }
+        }
+
 
 
     }
