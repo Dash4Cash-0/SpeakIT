@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -63,7 +65,7 @@ import com.example.speakit.viewmodel.HomeViewModel
 @Composable
 fun Home(viewModel: HomeViewModel = viewModel()) {
     val transcription by viewModel.transcript.collectAsState()
-    //val translation by viewModel.translation.collectAsState()
+    val translation by viewModel.translation.collectAsState()
     val uiState by viewModel.uiState.collectAsState()
     val sourceLanguage by viewModel.sourceLanguage.collectAsState()
     val targetLanguage by viewModel.targetLanguage.collectAsState()
@@ -81,12 +83,17 @@ fun Home(viewModel: HomeViewModel = viewModel()) {
 
     HomeContent(
         transcription = transcription,
+        translation = translation,
         isRecording = isRecording,
         sourceLanguage = sourceLanguage,
         uiState = uiState,
         targetLanguage = targetLanguage,
         isSavedDialogOpen = isSaveDialogOpen,
         categoryChoice = categoryChoice,
+
+        onSaveClick = {
+          viewModel.showSaveDialog()
+        },
         onMicClick = {
             if (isRecording) {
                 viewModel.stopRecording()
@@ -109,11 +116,13 @@ fun Home(viewModel: HomeViewModel = viewModel()) {
 @Composable
 fun HomeContent(
     transcription: String?,
+    translation: String?,
     isRecording: Boolean,
     sourceLanguage: Language?,
     targetLanguage: Language?,
     categoryChoice: Category,
     isSavedDialogOpen: Boolean,
+    onSaveClick: () -> Unit,
     onMicClick: () -> Unit,
     uiState: HomeViewModel.HomeUiState = HomeViewModel.HomeUiState.Idle
 ) {
@@ -122,17 +131,24 @@ fun HomeContent(
             "Example Sentence Number 2",
             "Example Sentence Again")
 
-        Column(modifier = Modifier.fillMaxWidth().padding(16.dp)
+        Column(modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
         ) {
             Row(
                 horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth().padding(8.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp)
             ) {
                 Text(text = stringResource(R.string.app_name), fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 Text(text = stringResource(R.string.home_day_streak, 12), fontSize = 12.sp, fontWeight = FontWeight.Bold,
                     color = Color(0xFFD32F2F),
-                    modifier = Modifier.
-                    background(color = Color(0xFFFFCDD2).copy(alpha = 0.5f), shape = CircleShape)
+                    modifier = Modifier
+                        .background(
+                            color = Color(0xFFFFCDD2).copy(alpha = 0.5f),
+                            shape = CircleShape
+                        )
                         .padding(horizontal = 8.dp))
 
             }
@@ -150,7 +166,8 @@ fun HomeContent(
                 ) {
                     Row(
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
                             .padding(10.dp)
                     ) {
                         Text(text = sourceLanguage?.label.orEmpty(), fontSize = 15.sp,
@@ -161,7 +178,10 @@ fun HomeContent(
                             contentDescription = null,
                             tint = Color(0xFFD32F2F),
                             modifier = Modifier
-                                .background(color = Color(0xFFFFCDD2).copy(alpha = 0.5f), shape = CircleShape)
+                                .background(
+                                    color = Color(0xFFFFCDD2).copy(alpha = 0.5f),
+                                    shape = CircleShape
+                                )
                                 .padding(8.dp)
                                 .size(15.dp))
                         Text(text = targetLanguage?.label.orEmpty(), fontSize = 15.sp,
@@ -179,7 +199,10 @@ fun HomeContent(
                     colors = CardDefaults.cardColors(
                         containerColor = Color(0xFFf8f4f4)
                     ),
-                    modifier = Modifier.fillMaxWidth().weight(1f).padding(top = 15.dp)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .padding(top = 15.dp)
                 ) {
                     Text(text = stringResource(R.string.home_you_said),
                         modifier = Modifier
@@ -219,10 +242,11 @@ fun HomeContent(
                 colors = CardDefaults.cardColors(
                     containerColor = Color(0xFFf8f4f4)
                 ),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
                     .padding(top = 15.dp)
                     .clickable(
-                        onClick = {expanded = !expanded}
+                        onClick = { expanded = !expanded }
                     )
 
             ) {
@@ -242,16 +266,27 @@ fun HomeContent(
                 }
 
             }
-                /*Column {
-                    translation?.let { Text(it) }
-                }*/
                 Row(
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    modifier = Modifier.fillMaxWidth().padding(top = 20.dp)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 20.dp)
                 ) {
-                    Text(text = if(isRecording) stringResource(R.string.home_listening_tap_to_stop) else stringResource(R.string.home_tap_and_say),
-                        modifier = Modifier.padding(top = 20.dp) )
-                    //translation?.let { Text(it) }
+
+                    if(!transcription.isNullOrBlank() &&
+                        !translation.isNullOrBlank() &&
+                        sourceLanguage != null &&
+                        targetLanguage != null) {
+                        ElevatedButton(
+                            onClick = onSaveClick
+                        ) {
+                            Text(text = "Save sentence")
+                        }
+                    }else{
+                        Text(text = if(isRecording) stringResource(R.string.home_listening_tap_to_stop) else stringResource(R.string.home_tap_and_say),
+                            modifier = Modifier.padding(top = 20.dp) )
+                    }
+
                     val micButtonScale by animateFloatAsState(
                         targetValue = if (isRecording) 0.9f else 1f,
                         label = "micButtonScale"
@@ -307,7 +342,9 @@ private fun HomeWithNavBarPreview() {
                     onMicClick = {},
                     uiState = HomeViewModel.HomeUiState.Idle,
                     isSavedDialogOpen = false,
-                    categoryChoice = Category.GENERAL
+                    categoryChoice = Category.GENERAL,
+                    translation = null,
+                    onSaveClick = {}
                 )
             }
         }
