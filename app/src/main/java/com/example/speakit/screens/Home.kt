@@ -54,6 +54,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.example.speakit.R
+import com.example.speakit.model.Category
 import com.example.speakit.model.Language
 import com.example.speakit.navigation.BottomNavbar
 import com.example.speakit.ui.theme.SpeakITTheme
@@ -66,6 +67,8 @@ fun Home(viewModel: HomeViewModel = viewModel()) {
     val uiState by viewModel.uiState.collectAsState()
     val sourceLanguage by viewModel.sourceLanguage.collectAsState()
     val targetLanguage by viewModel.targetLanguage.collectAsState()
+    val isSaveDialogOpen by viewModel.isSaveDialogOpen.collectAsState()
+    val categoryChoice by viewModel.categoryChoice.collectAsState()
     val context = LocalContext.current
     val isRecording by viewModel.isRecording.collectAsState()
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -82,6 +85,8 @@ fun Home(viewModel: HomeViewModel = viewModel()) {
         sourceLanguage = sourceLanguage,
         uiState = uiState,
         targetLanguage = targetLanguage,
+        isSavedDialogOpen = isSaveDialogOpen,
+        categoryChoice = categoryChoice,
         onMicClick = {
             if (isRecording) {
                 viewModel.stopRecording()
@@ -107,6 +112,8 @@ fun HomeContent(
     isRecording: Boolean,
     sourceLanguage: Language?,
     targetLanguage: Language?,
+    categoryChoice: Category,
+    isSavedDialogOpen: Boolean,
     onMicClick: () -> Unit,
     uiState: HomeViewModel.HomeUiState = HomeViewModel.HomeUiState.Idle
 ) {
@@ -298,7 +305,9 @@ private fun HomeWithNavBarPreview() {
                     sourceLanguage = Language.ENGLISH,
                     targetLanguage = Language.ITALIAN,
                     onMicClick = {},
-                    uiState = HomeViewModel.HomeUiState.Idle
+                    uiState = HomeViewModel.HomeUiState.Idle,
+                    isSavedDialogOpen = false,
+                    categoryChoice = Category.GENERAL
                 )
             }
         }
