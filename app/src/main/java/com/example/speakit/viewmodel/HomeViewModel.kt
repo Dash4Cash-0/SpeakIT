@@ -90,21 +90,27 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     fun saveSentence(){
         val text = _transcript.value
-        if (text.isNullOrBlank()) {
+        val translation = _translation.value
+        val source = sourceLanguage.value
+        val target = targetLanguage.value
+        if (text.isNullOrBlank() ||
+            translation.isNullOrBlank() ||
+            source == null ||
+            target == null) {
+
             closeSaveDialog()
-            _uiState.value = HomeUiState.Error(R.string.home_errorNotCaught)
+            _uiState.value = HomeUiState.Error(R.string.error_unknown)
             return
         }
-        val translation = translation.value ?: return
-        val source = sourceLanguage.value ?: return
-        val target = targetLanguage.value ?: return
         val category = categoryChoice.value
 
         viewModelScope.launch {
+            _uiState.value = HomeUiState.Idle
             try {
                 val request = SentenceCreateRequest(
                     spokenLanguage = source.code,
-                    targetLanguage = target.code, sentence = text,
+                    targetLanguage = target.code,
+                    sentence = text,
                     translation = translation,
                     category = category.apiName)
                 RetrofitInstance.api.saveSentence(request)
@@ -117,6 +123,8 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 _uiState.value = HomeUiState.Error(R.string.error_network)
             } catch (e: Exception) {
                 _uiState.value = HomeUiState.Error(R.string.error_unknown)
+            } finally {
+                closeSaveDialog()
             }
         }
 
@@ -126,6 +134,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     fun startRecording() {
         _uiState.value = HomeUiState.Idle
+        _translation.value = null
+        _transcript.value = null
+        _speechFile.value = null
         val context = getApplication<Application>()
         val file = File(context.cacheDir, "recording_${System.currentTimeMillis()}.m4a")
 
