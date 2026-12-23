@@ -56,6 +56,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.example.speakit.R
+import com.example.speakit.components.SaveSentenceDialog
 import com.example.speakit.model.Category
 import com.example.speakit.model.Language
 import com.example.speakit.navigation.BottomNavbar
@@ -90,9 +91,17 @@ fun Home(viewModel: HomeViewModel = viewModel()) {
         targetLanguage = targetLanguage,
         isSavedDialogOpen = isSaveDialogOpen,
         categoryChoice = categoryChoice,
-
-        onSaveClick = {
+        onCategoryChange = {
+            viewModel.changeCategory(category = it)
+        },
+        onSaveSentenceClick = {
+          viewModel.saveSentence()
+        },
+        onShowDialogClick = {
           viewModel.showSaveDialog()
+        },
+        onCloseDialogClick = {
+          viewModel.closeSaveDialog()
         },
         onMicClick = {
             if (isRecording) {
@@ -122,7 +131,10 @@ fun HomeContent(
     targetLanguage: Language?,
     categoryChoice: Category,
     isSavedDialogOpen: Boolean,
-    onSaveClick: () -> Unit,
+    onCategoryChange: (Category) -> Unit,
+    onSaveSentenceClick: () -> Unit,
+    onCloseDialogClick: () -> Unit,
+    onShowDialogClick: () -> Unit,
     onMicClick: () -> Unit,
     uiState: HomeViewModel.HomeUiState = HomeViewModel.HomeUiState.Idle
 ) {
@@ -278,7 +290,7 @@ fun HomeContent(
                         sourceLanguage != null &&
                         targetLanguage != null) {
                         ElevatedButton(
-                            onClick = onSaveClick
+                            onClick = onShowDialogClick
                         ) {
                             Text(text = "Save sentence")
                         }
@@ -319,8 +331,27 @@ fun HomeContent(
                             modifier = Modifier.size(25.dp)
                         )
 
+                    }
                 }
-                 }
+            if (isSavedDialogOpen &&
+                !transcription.isNullOrBlank() &&
+                !translation.isNullOrBlank() &&
+                sourceLanguage != null &&
+                targetLanguage != null) {
+                SaveSentenceDialog(
+                    onDismissRequest = onCloseDialogClick,
+                    onSaveRequest = onSaveSentenceClick,
+                    onCategoryChange = onCategoryChange,
+                    spokenLanguage = sourceLanguage,
+                    targetLanguage = targetLanguage,
+                    confirmText = "Save",
+                    dismissText = "Cancel",
+                    sentence = transcription,
+                    translation = translation,
+                    category = categoryChoice
+
+                )
+            }
         }
 }
 
@@ -344,7 +375,10 @@ private fun HomeWithNavBarPreview() {
                     isSavedDialogOpen = false,
                     categoryChoice = Category.GENERAL,
                     translation = null,
-                    onSaveClick = {}
+                    onShowDialogClick = {},
+                    onSaveSentenceClick = {},
+                    onCloseDialogClick = {},
+                    onCategoryChange = {}
                 )
             }
         }
