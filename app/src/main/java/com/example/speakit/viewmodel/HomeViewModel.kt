@@ -72,6 +72,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val _categoryChoice = MutableStateFlow(Category.GENERAL)
     val categoryChoice: StateFlow<Category> = _categoryChoice
 
+    private val _saveState = MutableStateFlow(SaveState.NOT_SAVED)
+    val saveState: StateFlow<SaveState> = _saveState
+
     private var recorder: MediaRecorder? = null
     private var outputFile: File? = null
 
@@ -109,7 +112,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             _uiState.value = HomeUiState.Error(R.string.error_unknown)
             return
         }
+        if (_saveState.value == SaveState.SAVING ||
+            _saveState.value == SaveState.SAVED) return
+
         val category = categoryChoice.value
+        _saveState.value = SaveState.SAVING
 
         viewModelScope.launch {
             _uiState.value = HomeUiState.Idle
@@ -121,14 +128,18 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                     translation = translation,
                     category = category.apiName)
                 RetrofitInstance.api.saveSentence(request)
+                _saveState.value = SaveState.SAVED
 
             } catch (e: CancellationException) {
                 throw e
             } catch (e: HttpException) {
+                _saveState.value = SaveState.NOT_SAVED
                 _uiState.value = HomeUiState.Error(mapHttpError(e.code()))
             } catch (e: IOException) {
+                _saveState.value = SaveState.NOT_SAVED
                 _uiState.value = HomeUiState.Error(R.string.error_network)
             } catch (e: Exception) {
+                _saveState.value = SaveState.NOT_SAVED
                 _uiState.value = HomeUiState.Error(R.string.error_unknown)
             } finally {
                 closeSaveDialog()
@@ -141,6 +152,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     fun startRecording() {
         _uiState.value = HomeUiState.Idle
+        _saveState.value = SaveState.NOT_SAVED
         _translation.value = null
         _transcript.value = null
         _speechFile.value = null
