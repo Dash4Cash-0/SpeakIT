@@ -81,6 +81,14 @@
     <string name="home_errorTooLong">Recording is too long. Try a shorter phrase.</string>
     <string name="home_errorNotCaught">Didn\'t catch that. Try again.</string>
     <string name="home_errorPlayback">Couldn\'t play the translation.</string>
+    <string name="home_saveSentence">Save sentence</string>
+    <string name="home_saved">Saved ✓</string>
+    <string name="home_saveDialog_title">Save sentence?</string>
+    <string name="home_saveDialog_spoken">You said this in %1$s</string>
+    <string name="home_saveDialog_translated">Translated into %1$s</string>
+    <string name="home_saveDialog_category">Category: %1$s</string>
+    <string name="home_saveDialog_confirm">Save</string>
+    <string name="home_saveDialog_dismiss">Cancel</string>
 
     <!-- Library -->
     <plurals name="library_saved_count">

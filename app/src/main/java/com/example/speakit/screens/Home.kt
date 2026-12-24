@@ -72,6 +72,7 @@ fun Home(viewModel: HomeViewModel = viewModel()) {
     val targetLanguage by viewModel.targetLanguage.collectAsState()
     val isSaveDialogOpen by viewModel.isSaveDialogOpen.collectAsState()
     val categoryChoice by viewModel.categoryChoice.collectAsState()
+    val saveState by viewModel.saveState.collectAsState()
     val context = LocalContext.current
     val isRecording by viewModel.isRecording.collectAsState()
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -91,6 +92,7 @@ fun Home(viewModel: HomeViewModel = viewModel()) {
         targetLanguage = targetLanguage,
         isSavedDialogOpen = isSaveDialogOpen,
         categoryChoice = categoryChoice,
+        saveState = saveState,
         onCategoryChange = {
             viewModel.changeCategory(category = it)
         },
@@ -101,7 +103,9 @@ fun Home(viewModel: HomeViewModel = viewModel()) {
           viewModel.showSaveDialog()
         },
         onCloseDialogClick = {
-          viewModel.closeSaveDialog()
+            if (saveState != HomeViewModel.SaveState.SAVING){
+                viewModel.closeSaveDialog()
+            }
         },
         onMicClick = {
             if (isRecording) {
@@ -136,6 +140,7 @@ fun HomeContent(
     onCloseDialogClick: () -> Unit,
     onShowDialogClick: () -> Unit,
     onMicClick: () -> Unit,
+    saveState: HomeViewModel.SaveState = HomeViewModel.SaveState.NOT_SAVED,
     uiState: HomeViewModel.HomeUiState = HomeViewModel.HomeUiState.Idle
 ) {
         val sentenceForms = mutableListOf(
@@ -289,11 +294,14 @@ fun HomeContent(
                         !translation.isNullOrBlank() &&
                         sourceLanguage != null &&
                         targetLanguage != null) {
-                        ElevatedButton(
-                            onClick = onShowDialogClick
-                        ) {
-                            Text(text = "Save sentence")
+
+                        when(saveState){
+                            HomeViewModel.SaveState.SAVED -> Text(text = stringResource(R.string.home_saved))
+                            else -> ElevatedButton(onClick = onShowDialogClick) {
+                                        Text(text = stringResource(R.string.home_saveSentence))
+                                    }
                         }
+
                     }else{
                         Text(text = if(isRecording) stringResource(R.string.home_listening_tap_to_stop) else stringResource(R.string.home_tap_and_say),
                             modifier = Modifier.padding(top = 20.dp) )
@@ -344,11 +352,12 @@ fun HomeContent(
                     onCategoryChange = onCategoryChange,
                     spokenLanguage = sourceLanguage,
                     targetLanguage = targetLanguage,
-                    confirmText = "Save",
-                    dismissText = "Cancel",
+                    confirmText = stringResource(R.string.home_saveDialog_confirm),
+                    dismissText = stringResource(R.string.home_saveDialog_dismiss),
                     sentence = transcription,
                     translation = translation,
-                    category = categoryChoice
+                    category = categoryChoice,
+                    saveState = saveState
 
                 )
             }

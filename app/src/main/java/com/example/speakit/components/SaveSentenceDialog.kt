@@ -24,18 +24,21 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.example.speakit.R
 import com.example.speakit.model.Category
 import com.example.speakit.model.Language
 import com.example.speakit.ui.theme.SpeakITTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import com.example.speakit.viewmodel.HomeViewModel
 
 @Composable
 fun SaveSentenceDialog(
     onDismissRequest: () -> Unit,
     onSaveRequest: () -> Unit,
     onCategoryChange: (Category) -> Unit,
+    saveState: HomeViewModel.SaveState,
     spokenLanguage: Language,
     targetLanguage: Language,
     confirmText: String,
@@ -57,12 +60,12 @@ fun SaveSentenceDialog(
             Column (
                 modifier = Modifier.padding(8.dp)
             ) {
-                Text(text = "Save Sentence?",
+                Text(text = stringResource(R.string.home_saveDialog_title),
                     fontSize = 20.sp)
 
-                Text(text = "You said this in ${spokenLanguage.label}")
+                Text(text = stringResource(R.string.home_saveDialog_spoken, spokenLanguage.label))
                 Text(text = sentence)
-                Text(text = "Translated into ${targetLanguage.label}")
+                Text(text = stringResource(R.string.home_saveDialog_translated, targetLanguage.label))
                 Text(text = translation)
 
                 var expanded by remember { mutableStateOf(false) }
@@ -75,7 +78,7 @@ fun SaveSentenceDialog(
                     Button(
                         onClick = {expanded = !expanded}
                     ) {
-                        Text(text = "Category: ${stringResource(category.displayName)}")
+                        Text(text = stringResource(R.string.home_saveDialog_category, stringResource(category.displayName)))
                     }
                     DropdownMenu(
                         expanded = expanded,
@@ -89,9 +92,6 @@ fun SaveSentenceDialog(
                         }
                     }
                 }
-
-
-
 
                 Row(
                     horizontalArrangement = Arrangement.SpaceEvenly,
@@ -108,6 +108,7 @@ fun SaveSentenceDialog(
 
                     ElevatedButton(
                         onClick = onDismissRequest,
+                        enabled = saveState != HomeViewModel.SaveState.SAVING,
                         elevation = ButtonDefaults.buttonElevation(
                             defaultElevation = 8.dp
                         )
@@ -132,13 +133,14 @@ private fun DialogExample(){
             onDismissRequest = {},
             onSaveRequest = {},
             onCategoryChange = {},
-            confirmText = "Save",
-            dismissText = "Cancel",
+            confirmText = stringResource(R.string.home_saveDialog_confirm),
+            dismissText = stringResource(R.string.home_saveDialog_dismiss),
             sentence = "This is just a test sentence",
             translation = "Det här är bara en test mening",
             spokenLanguage = Language.ENGLISH,
             targetLanguage = Language.ITALIAN,
-            category = Category.GENERAL
+            category = Category.GENERAL,
+            saveState = HomeViewModel.SaveState.NOT_SAVED
         )
     }
 }
