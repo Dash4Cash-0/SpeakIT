@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.speakit.R
 import com.example.speakit.db.repo.UserPreferenceRepo
 import com.example.speakit.network.SentenceResponse
+import com.example.speakit.viewmodel.HomeViewModel.HomeUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -24,6 +25,10 @@ class LibraryViewModel(application: Application) : AndroidViewModel(application)
     }
     private val repo = UserPreferenceRepo(application)
 
+    private val _uiState = MutableStateFlow<LibraryUiState>(LibraryUiState.Idle)
+
+    val uiState: StateFlow<LibraryUiState> = _uiState
+
     private val _sentenceList = MutableStateFlow<List<SentenceResponse>>(emptyList())
     val sentenceList: StateFlow<List<SentenceResponse>> = _sentenceList
 
@@ -34,6 +39,10 @@ class LibraryViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch {
             repo.setCategoryChoice(category)
         }
+    }
+
+    fun loadSentences(){
+
     }
     @StringRes
     private fun mapHttpError(code: Int): Int = when (code) {
