@@ -6,13 +6,16 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.speakit.R
 import com.example.speakit.db.repo.UserPreferenceRepo
+import com.example.speakit.network.RetrofitInstance
 import com.example.speakit.network.SentenceResponse
-import com.example.speakit.viewmodel.HomeViewModel.HomeUiState
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import retrofit2.HttpException
+import java.io.IOException
 
 class LibraryViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -42,7 +45,23 @@ class LibraryViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun loadSentences(){
-
+        if (sentenceList.value.isEmpty()){
+            _uiState.value = LibraryUiState.Loading
+        }
+        viewModelScope.launch {
+            try {
+                _sentenceList.value = RetrofitInstance.api.getSentences()
+                _uiState.value = LibraryUiState.Idle
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: HttpException){
+                _uiState.value = LibraryUiState.Error(mapHttpError(e.code()))
+            } catch (e: IOException){
+                _uiState.value = LibraryUiState.Error(R.string.error_network)
+            } catch (e: Exception){
+                _uiState.value = LibraryUiState.Error(R.string.error_unknown)
+            }
+        }
     }
     @StringRes
     private fun mapHttpError(code: Int): Int = when (code) {
