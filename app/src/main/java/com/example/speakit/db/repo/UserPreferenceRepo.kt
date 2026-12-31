@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.speakit.model.CATEGORY_ALL
 import com.example.speakit.model.Language
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -37,7 +38,7 @@ class UserPreferenceRepo(private val context: Context) {
     val dailyPracticeReminder: Flow<Boolean> = context.dataStore.data
         .map { it[Keys.DAILY_PRACTICE_REMINDER] ?: true }
     val categoryChoice: Flow<String> = context.dataStore.data
-        .map { it[Keys.CATEGORY_CHOICE] ?: "All"}
+        .map { it[Keys.CATEGORY_CHOICE] ?: CATEGORY_ALL}
     suspend fun setPlaybackSpeed(speed: Float) {
         context.dataStore.edit { it[Keys.PLAYBACK_SPEED] = speed }
     }

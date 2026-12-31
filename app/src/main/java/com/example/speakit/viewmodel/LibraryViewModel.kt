@@ -6,6 +6,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.speakit.R
 import com.example.speakit.db.repo.UserPreferenceRepo
+import com.example.speakit.model.CATEGORY_ALL
 import com.example.speakit.network.RetrofitInstance
 import com.example.speakit.network.SentenceResponse
 import kotlinx.coroutines.CancellationException
@@ -36,7 +37,7 @@ class LibraryViewModel(application: Application) : AndroidViewModel(application)
     val sentenceList: StateFlow<List<SentenceResponse>> = _sentenceList
 
     val categoryChoice: StateFlow<String> = repo.categoryChoice
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "All")
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), CATEGORY_ALL)
 
     fun setCategoryChoice(category: String){
         viewModelScope.launch {

@@ -95,6 +95,7 @@
         <item quantity="one">%1$d saved</item>
         <item quantity="other">%1$d saved</item>
     </plurals>
+    <string name="library_all">All</string>
     <string name="library_play">Play</string>
     <string name="library_today">TODAY</string>
     <string name="library_yesterday">YESTERDAY</string>

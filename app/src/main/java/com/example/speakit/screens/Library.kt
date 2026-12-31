@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.example.speakit.R
+import com.example.speakit.model.CATEGORY_ALL
 import com.example.speakit.model.Category
 import com.example.speakit.navigation.BottomNavbar
 import com.example.speakit.network.SentenceResponse
@@ -101,6 +102,13 @@ fun LibraryContent(
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
         ) {
+            LibraryCategories(
+                label = stringResource(R.string.library_all),
+                selected = chosenCategory == CATEGORY_ALL,
+                onClick = {
+                    onChosenCategory(CATEGORY_ALL)
+                }
+            )
             Category.entries.forEach {
                 category -> LibraryCategories(
                     label = stringResource(category.displayName),
@@ -257,7 +265,7 @@ private fun LibraryPreview(){
             Box(modifier = Modifier.padding(innerPadding)){
                 LibraryContent(
                     savedSentences = emptyList(),
-                    chosenCategory = "All",
+                    chosenCategory = CATEGORY_ALL,
                     onChosenCategory = {},
                     onSentenceClick = {}
                     )

@@ -4,6 +4,8 @@ import androidx.annotation.StringRes
 import com.example.speakit.R
 
 // apiName must match `CategoryKey` in the backend (app/models/sentence_model.py)
+
+const val CATEGORY_ALL = "all"
 enum class Category(val apiName: String, @StringRes val displayName: Int) {
 
     GENERAL("general", R.string.category_general),
