@@ -44,7 +44,7 @@ import com.example.speakit.viewmodel.SentenceDetailViewModel
 
 @Composable
 fun SentenceDetails(
-    sentenceId: Long,
+    sentenceId: String,
     onBack: () -> Unit,
     viewModel: SentenceDetailViewModel = viewModel()
 ){

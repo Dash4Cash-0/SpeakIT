@@ -92,9 +92,9 @@ fun SpeakITApp() {
                     }
                 }) }
                 composable(route = Screen.SentenceDetails.route,
-                    arguments = listOf(navArgument("sentenceId") {type = NavType.LongType})
+                    arguments = listOf(navArgument("sentenceId") {type = NavType.StringType})
                 ) { backStackEntry ->
-                    val sentenceId = backStackEntry.arguments?.getLong("sentenceId") ?: return@composable
+                    val sentenceId = backStackEntry.arguments?.getString("sentenceId") ?: return@composable
                     SentenceDetails(
                         sentenceId = sentenceId,
                         onBack = dropUnlessResumed { navController.popBackStack() }

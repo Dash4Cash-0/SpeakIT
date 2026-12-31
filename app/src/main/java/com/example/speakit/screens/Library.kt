@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -25,6 +25,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -40,6 +41,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.example.speakit.R
 import com.example.speakit.navigation.BottomNavbar
+import com.example.speakit.network.SentenceResponse
 import com.example.speakit.ui.theme.SpeakITTheme
 import com.example.speakit.viewmodel.LibraryViewModel
 import java.time.Instant
@@ -49,12 +51,14 @@ import java.time.format.DateTimeFormatter
 
 @Composable
 fun Library(
-    onSentenceClick: (Long) -> Unit,
+    onSentenceClick: (String) -> Unit,
     viewModel: LibraryViewModel = viewModel()
 ) {
-    val savedSentences = listOf<String>() //PLACEHOLDER LIST, PULL FROM DB
+    val savedSentences by viewModel.sentenceList.collectAsState()
     val chosenCategory by viewModel.categoryChoice.collectAsState()
-
+    LaunchedEffect(Unit) {
+        viewModel.loadSentences()
+    }
 
 
     LibraryContent(
@@ -70,14 +74,16 @@ fun Library(
 
 @Composable
 fun LibraryContent(
-    savedSentences: List<String>,
+    savedSentences: List<SentenceResponse>,
     chosenCategory: String,
     onChosenCategory: (String) -> Unit,
-    onSentenceClick: (Long) -> Unit
+    onSentenceClick: (String) -> Unit
 ){
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp)
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
     ) {
         Text(text = stringResource(R.string.nav_library),
             modifier = Modifier.padding(6.dp),
@@ -89,7 +95,9 @@ fun LibraryContent(
             fontWeight = FontWeight.ExtraBold)
         Row(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
-            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
         ) {
             listOf("All", "Travel", "Shopping", "Other").forEach {
                 category -> LibraryCategories(
@@ -105,19 +113,19 @@ fun LibraryContent(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            itemsIndexed(List(30) {"This is a Test sentence with the number $it"}) { index, sentence ->
+            items(savedSentences) { sentenceResponse ->
 
-            SavedSentenceCard(
-                sentence = sentence,
-                translation = "Jag ska bara testa om det fungerar",
-                category = "TRAVEL",
-                dateAdded = System.currentTimeMillis(),
-                onPlay = {},
-                onClick = {
-                    onSentenceClick(index.toLong()) // PLACEHOLDER ID, use the sentence's DB id
-                }
+                SavedSentenceCard(
+                    sentence = sentenceResponse.sentence,
+                    translation = sentenceResponse.translation,
+                    category = sentenceResponse.category,
+                    dateAdded = System.currentTimeMillis(),
+                    onPlay = {},
+                    onClick = {
+                        onSentenceClick(sentenceResponse.id)
+                    }
 
-            )
+                )
 
             }
         }
@@ -154,7 +162,9 @@ private fun SavedSentenceCard(
     onPlay: () -> Unit
 ) {
     ElevatedCard(
-        modifier = Modifier.padding(8.dp).fillMaxWidth(),
+        modifier = Modifier
+            .padding(8.dp)
+            .fillMaxWidth(),
         onClick = onClick,
         elevation = CardDefaults.cardElevation(
             defaultElevation = 8.dp
@@ -162,7 +172,9 @@ private fun SavedSentenceCard(
     ) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier.fillMaxWidth().padding(10.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(10.dp)
         ) {
             Column(
                 modifier = Modifier.weight(1f),
@@ -189,7 +201,9 @@ private fun SavedSentenceCard(
                         text = category,
                         fontSize = 10.sp,
                         color = Color(0xFF49040A),
-                        modifier = Modifier.background(Color(0xFFFFCDD2).copy(alpha = 0.5f), shape = CircleShape).padding(horizontal = 10.dp)
+                        modifier = Modifier
+                            .background(Color(0xFFFFCDD2).copy(alpha = 0.5f), shape = CircleShape)
+                            .padding(horizontal = 10.dp)
                     )
                     Text(
                         text = formatDateAdded(dateAdded),
@@ -240,7 +254,7 @@ private fun LibraryPreview(){
         ) { innerPadding ->
             Box(modifier = Modifier.padding(innerPadding)){
                 LibraryContent(
-                    savedSentences = listOf(),
+                    savedSentences = emptyList(),
                     chosenCategory = "All",
                     onChosenCategory = {},
                     onSentenceClick = {}
