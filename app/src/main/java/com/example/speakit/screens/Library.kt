@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.example.speakit.R
+import com.example.speakit.model.Category
 import com.example.speakit.navigation.BottomNavbar
 import com.example.speakit.network.SentenceResponse
 import com.example.speakit.ui.theme.SpeakITTheme
@@ -48,6 +49,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.Locale.getDefault
 
 @Composable
 fun Library(
@@ -99,12 +101,12 @@ fun LibraryContent(
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
         ) {
-            listOf("All", "Travel", "Shopping", "Other").forEach {
+            Category.entries.forEach {
                 category -> LibraryCategories(
-                    label = category,
-                    selected = chosenCategory == category,
+                    label = stringResource(category.displayName),
+                    selected = chosenCategory == category.apiName,
                     onClick = {
-                        onChosenCategory(category)
+                        onChosenCategory(category.apiName)
                     }
                 )
             }
@@ -114,11 +116,11 @@ fun LibraryContent(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(savedSentences) { sentenceResponse ->
-
+                val category = Category.fromStored(sentenceResponse.category)
                 SavedSentenceCard(
                     sentence = sentenceResponse.sentence,
                     translation = sentenceResponse.translation,
-                    category = sentenceResponse.category,
+                    category = stringResource(category.displayName).uppercase(getDefault()),
                     dateAdded = System.currentTimeMillis(),
                     onPlay = {},
                     onClick = {
